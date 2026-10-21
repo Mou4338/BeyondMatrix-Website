@@ -238,7 +238,7 @@ P['terms-and-conditions']=()=>legal('Terms & Conditions','Terms & Conditions',[
  ['Contact',`<p>Questions about these terms: <b>${SITE.email}</b></p>`]]);
 
 /* toolkit */
-P.toolkit=()=>`${pageHead('<span>Toolkit</span>','Finance toolkit','Run the numbers before your first call','Three free tools to frame your requirement. Results are indicative and stay in your browser.')}
+P.toolkit=()=>`${pageHead('<span>Tools & Analytics</span>','Tools & Analytics','Run the numbers before your first call.','Three free tools to frame your requirement. Results are indicative and stay in your browser.')}
 <section><div class="wrap grid g2" style="align-items:start">
   <div class="tool" id="emi">
     <div class="tool-head"><span class="ico-box">${ic('calc')}</span><div><h3>Business loan EMI calculator</h3><span class="muted" style="font-size:.88rem">Reducing-balance monthly instalment</span></div></div>
@@ -460,7 +460,7 @@ function cookieNotice(){
 
 /* --- studio --- */
 const studioHTML=()=>`<section class="studio-sec"><div class="wrap">
-  ${svcHead('Analytics studio','Model your next move <em>in real time</em>','Two working calculators our advisers use in first conversations. Move the sliders and the charts update instantly. Figures are illustrative and stay on your device.')}
+  ${svcHead('Analytics studio','Model your next move <em>in real time.</em>','Two working calculators our advisers use in first conversations. Move the sliders and the charts update instantly. Figures are illustrative and stay on your device.')}
   <div class="studio">
     <div class="st-tabs" role="tablist" aria-label="Calculators">
       <button role="tab" id="tab-wacc" aria-selected="true" aria-controls="pane-wacc">${ic('layers')} Cost of capital</button>
@@ -551,7 +551,7 @@ const PROCESS=[
  ['Execution','Documentation, outreach, negotiation and regulatory coordination.',['Investor or lender documents','Outreach and negotiation','Filings and approvals'],'handshake'],
  ['Close & beyond','Closing, post-deal compliance and ongoing CFO-level support.',['Closing checklist','Post-deal compliance','Ongoing CFO-level support'],'checkc']];
 const processHTML=(alt=true)=>`<section class="sec-proc"><div class="wrap">
-  ${svcHead('How an engagement runs','A clear path from <em>first call to closing</em>','Select a stage to see what happens and what you receive. A structured process means fewer surprises for promoters, investors and lenders alike.')}
+  ${svcHead('How an engagement runs','A clear path from <em>first call to closing.</em>','Select a stage to see what happens and what you receive. A structured process means fewer surprises for promoters, investors and lenders alike.')}
   <div class="proc" id="proc">
     <div class="proc-rail" role="tablist" aria-label="Engagement stages"><span class="proc-line"><i id="procFill"></i></span>
       ${PROCESS.map((p,i)=>`<button role="tab" id="pt-${i}" aria-selected="${i===0}" aria-controls="proc-panel" data-i="${i}" tabindex="${i===0?0:-1}"><span class="pdot">${String(i+1).padStart(2,'0')}</span><span class="plbl">${p[0]}</span></button>`).join('')}
@@ -675,7 +675,7 @@ const BIND={
    const pre=+dPre.value,r=+dRaise.value,fd=+dFnd.value/100,post=pre+r,inv=r/post,fa=fd*(1-inv),oth=(1-fd)*(1-inv);
    dPost.textContent=crf(post);dInv.textContent=(inv*100).toFixed(1)+'%';dAft.textContent=(fa*100).toFixed(1)+'%';
    dBar.innerHTML=`<i class="m-eq" style="width:${fa*100}%"><span>Founders ${(fa*100).toFixed(0)}%</span></i>${oth>0.001?`<i style="width:${oth*100}%;background:#9FB2FF;color:#0A1538"><span>Others ${(oth*100).toFixed(0)}%</span></i>`:''}<i class="m-d" style="width:${inv*100}%"><span>New ${(inv*100).toFixed(0)}%</span></i>`;
-   dIns.innerHTML=`${ic('spark')}<span>${inv>0.3?'This round gives away more than 30%. Consider a smaller round, a higher valuation or convertible instruments (CCDs/CCPS) to bridge the gap.':'Dilution looks moderate. Raising at a higher valuation by '+Math.round(pre*0.2)+' Cr would keep about '+((fd*(1-r/(pre*1.2+r)))*100-fa*100).toFixed(1)+' more points with founders.'}</span>`};
+   dIns.innerHTML=`${ic('spark')}<span>${inv>0.3?'This round gives away more than 30%. Consider a smaller round, a higher valuation or convertible instruments (CCDs/CCPS) to bridge the gap.':'Dilution looks moderate. Raising at a ₹'+Math.round(pre*0.2)+' Cr higher valuation would keep about '+((fd*(1-r/(pre*1.2+r)))*100-fa*100).toFixed(1)+' more points with founders.'}</span>`};
    ids.forEach(i=>document.getElementById(i).addEventListener('input',f));f();
    const R={early:['Angel investors & early-stage VC','Pitch deck, HNI syndication and seed or Series A terms.'],growth:['Venture capital & growth capital','Series A to C rounds, venture debt or CCPS to support scaling.'],mid:['Private equity & strategic investors','Growth equity, minority stakes, mezzanine or hybrid structures.'],pre:['Pre-IPO placement','Anchor-style rounds that set a valuation benchmark ahead of listing.']};
    const g=()=>{const v=document.querySelector('[name=frs]:checked').value;frRes.innerHTML=`<span class="eyebrow">Suggested route</span><b style="font-family:var(--f-display);font-size:1.1rem">${R[v][0]}</b><span>${R[v][1]}</span>`};frStage.addEventListener('change',g);g()},
@@ -912,8 +912,8 @@ function footer(){
 const pageHead=(crumb,kicker,title,lead,fig='')=>`<section class="phd">${phdLine()}<div class="wrap ${fig?'phd-g':''}"><div class="phd-t"><nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span>${crumb}</nav><span class="kicker inv">${kicker}</span><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}</div>${fig?`<div class="phd-f">${fig}</div>`:''}</div></section>`;
 const secHead=(num,kicker,title,lead='')=>`<div class="sh">${num?`<span class="sh-n">${num}</span>`:''}<div class="sh-b"><span class="kicker">${kicker}</span><h2>${title}</h2>${lead?`<p>${lead}</p>`:''}</div></div>`;
 const svcHead=(k,t,l)=>secHead('',k,t,l);
-const ctaBand=(h='Discuss your next financial decision in confidence',p='Tell us where the business is headed. A senior adviser reviews every inquiry and replies within one business day.')=>`<section class="cta-sec"><div class="wrap"><div class="cta"><div><span class="kicker inv">Next step</span><h2>${h}</h2><p>${p}</p></div><div class="cta-a"><a class="btn btn-white" href="#contact-us">Request a consultation ${ic('arrow')}</a><a class="btn btn-line-inv" href="#toolkit">Use the tools</a></div></div></div></section>`;
-const kpiBand=()=>`<section class="kband-sec"><div class="wrap"><div class="kband">${[['12','+','Years of advisory experience'],['₹500',' Cr+','Capital raised for clients'],['100','+','Active client profiles'],['6','','Integrated practice areas']].map(([v,s,l])=>`<div class="kpi-c"><b class="num" data-count="${v.replace(/[^\d]/g,'')}" data-pre="${v.replace(/\d/g,'')}" data-suf="${s}">${v}${s}</b><span>${l}</span></div>`).join('')}</div><p class="src">Figures as published by Beyondmatrix Capital.</p></div></section>`;
+const ctaBand=(h='Discuss your next financial decision in confidence.',p='Tell us where the business is headed. A senior adviser reviews every inquiry and replies within one business day.')=>`<section class="cta-sec"><div class="wrap"><div class="cta"><div><span class="kicker inv">Next step</span><h2>${h}</h2><p>${p}</p></div><div class="cta-a"><a class="btn btn-white" href="#contact-us">Request a consultation ${ic('arrow')}</a><a class="btn btn-line-inv" href="#toolkit">Use the tools</a></div></div></div></section>`;
+const kpiBand=()=>`<section class="kband-sec"><div class="wrap"><div class="kband">${[['12','+','Years of advisory experience'],['₹500',' Cr+','Capital raised for clients'],['100','+','Active client profiles'],['6','','Integrated practice areas']].map(([v,s,l])=>`<div class="kpi-c"><b class="num" data-count="${v.replace(/[^\d]/g,'')}" data-pre="${v.replace(/\d/g,'')}" data-suf="${s}">${v}${s}</b><span>${l}</span></div>`).join('')}</div><p class="src">Figures as reported by Beyondmatrix Capital.</p></div></section>`;
 const practiceTable=(full)=>`<div class="ptable">${SERVICES.map((s,i)=>`<a class="prow spot" href="#${s.slug}"><span class="prow-n">${pad2(i+1)}</span><div class="prow-t"><h3>${s.title}</h3><small>${s.tag}</small></div><p>${s.short}</p><ul>${s.features.slice(0,full?4:3).map(f=>`<li>${f[0]}</li>`).join('')}</ul><span class="prow-go" aria-hidden="true">${ic('arrow')}</span></a>`).join('')}</div>`;
 const faqBlock=(items,title,lead,open=0)=>`<div class="faq2"><div class="faq2-l">${secHead('','Questions',title,lead)}<div class="ask"><span class="kicker inv">Still have a question?</span><b class="mono">${SITE.email}</b><a class="btn btn-white btn-sm" href="#contact-us">Write to us ${ic('arrow')}</a></div></div>
   <div class="faq2-r">${items.map(([q,a,links],i)=>`<div class="acc"><button aria-expanded="${i===open}" aria-controls="facc${i}" id="faccb${i}"><span class="qn">${pad2(i+1)}</span><span class="qt">${q}</span><span class="pm" aria-hidden="true"></span></button><div class="panel" id="facc${i}" role="region" aria-labelledby="faccb${i}" ${i===open?'':'hidden'}><p>${a}</p>${links?`<div class="links">${links.map(s=>`<a class="lnk" href="#${s}">${SVC[s].title} ${ic('arrow')}</a>`).join('')}</div>`:''}</div></div>`).join('')}</div></div>`;
@@ -925,7 +925,7 @@ P.home=()=>{FIGN=0;return `
     <span class="eyebrow inv">Corporate finance & investment banking advisory</span>
     <h1>Capital Solutions for Ambitious Businesses</h1>
     <p>IPO preparation, growth capital, debt structuring and M&A advisory for Indian companies, delivered by one senior team from first conversation to closing.</p>
-    <div class="hero-actions"><a class="btn btn-light" href="#contact-us">Schedule Appointment <span class="arrow-dot">${ic('arrow')}</span></a><a class="btn btn-ghost-inv" href="#services">Explore services</a></div>
+    <div class="hero-actions"><a class="btn btn-light" href="#contact-us">Book a consultation <span class="arrow-dot">${ic('arrow')}</span></a><a class="btn btn-ghost-inv" href="#services">Explore our practices</a></div>
     <div class="proof"><div class="avs">${[SKIN[0],SKIN[2],SKIN[1],SKIN[3]].map((c,i)=>`<span style="background:${['#2D4BD8','#C9A24B','#0E1A44','#5B7BFF'][i]}"><svg viewBox="-30 -34 60 70"><ellipse cx="0" cy="0" rx="18" ry="22" fill="${c}"/><path d="M-30 40 Q-28 22 0 20 Q28 22 30 40Z" fill="#fff" opacity=".9"/></svg></span>`).join('')}</div><div><b>100+</b> active client profiles<br><small>Across manufacturing, pharma, infra, tech & more</small></div></div>
   </div>
   <div class="hero2-art">
@@ -961,7 +961,7 @@ ${kpiBand()}
   <div>${secHead('01','Overview','Bridging growing companies with institutional capital.','')}
     <div class="prose"><p>Beyondmatrix Capital Private Limited is a corporate finance and advisory firm that helps businesses raise growth capital, improve financial performance and expand sustainably. We work with entrepreneurs and enterprises at every stage, from early-stage businesses to mid-market companies preparing for an IPO.</p><p>Our team brings together capital markets, credit, valuation and CFO experience, so advice in one area is always informed by the others.</p></div>
     <blockquote class="pq sm">“We partner with ambitious businesses to raise capital, optimise performance, and unlock long-term enterprise value.”</blockquote></div>
-  <aside class="factsheet"><span class="kicker">Fact sheet</span><table>${[['Legal name',SITE.name],['Headquarters','Raylon Arcade, J.B. Nagar, Andheri East, Mumbai 400059'],['Practices','IPO · Fund Raising · Debt · Virtual CFO · M&A · Corporate Finance'],['Experience','12+ years'],['Capital raised','₹500 Cr+'],['Active client profiles','100+'],['Contact',SITE.email]].map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table></aside>
+  <aside class="factsheet"><span class="kicker">Fact sheet</span><table>${[['Legal name',SITE.name],['Founder','CA Vijay Jaju, Chartered Accountant (ex-EY)'],['Headquarters','Raylon Arcade, J.B. Nagar, Andheri East, Mumbai 400059'],['Practices','IPO · Fund Raising · Debt · Virtual CFO · M&A · Corporate Finance'],['Experience','12+ years'],['Capital raised','₹500 Cr+'],['Active client profiles','100+'],['Contact',SITE.email]].map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table></aside>
 </div></section>
 <section class="band band-deep"><div class="wrap">${secHead('02','Purpose','Mission and vision.','')}
   <div class="mv2"><div><span class="kicker">Mission</span><h3>To empower businesses with tailored financial solutions, right-fit capital and strategic advisory.</h3><p>We match each company with the funding route, partner and structure that fits its stage, not the one that is easiest to sell.</p></div>
@@ -983,7 +983,7 @@ function bindMatrix(){const t=document.getElementById('mx');if(!t)return;t.query
 P.services=()=>{FIGN=0;return `${pageHead('<span>Practices</span>','Practices','Comprehensive corporate finance and advisory solutions.','Six integrated practices covering capital raising, listing, lending, transactions and finance leadership.')}
 ${ribbon()}
 ${kpiBand()}
-<section><div class="wrap">${secHead('01','All practices','What we offer.','Select a practice for scope, interactive analysis and a consultation form.')}${practiceTable(true)}</div></section>
+<section><div class="wrap">${secHead('01','All practices','What we offer.','Select a practice to see its scope, interactive analysis and the outcomes we work toward.')}${practiceTable(true)}</div></section>
 <section class="band band-blue"><div class="wrap">${secHead('02','Who we advise','Advice matched to the stage of the business.','Find the stage closest to yours and start with the practice that fits it.')}
   <div class="aud4">${AUD.map(([i,t,d,sl],n)=>`<a class="aud-c spot" href="#${sl}"><span class="aud-n">${pad2(n+1)}</span><h3>${t}</h3><p>${d}</p><span class="lnk">Start with ${SVC[sl].title} ${ic('arrow')}</span></a>`).join('')}</div></div></section>
 <section class="alt"><div class="wrap">${secHead('03','Coverage','Practice relevance by company stage.','Read across a row to see where a practice applies; hover to highlight a stage.')}${MATRIX()}<p class="src">Indicative. Every mandate is scoped individually.</p></div></section>
@@ -1066,8 +1066,32 @@ const stackSection=()=>`<section class="stack-sec"><div class="wrap stack-g">
     <a class="btn btn-ink" href="#contact-us">Plan your capital stack ${ic('arrow')}</a></div>
   ${capitalStack()}
 </div></section>`;
-const leadership=()=>`<section><div class="wrap">${secHead('','Leadership','The people on your mandate.','Senior professionals lead every engagement personally, from the first meeting to closing.')}
-  <div class="team">${TEAM.map(([i,n,r,d])=>`<div class="person spot"><span class="avatar">${i}</span><div><h3>${n}</h3><span class="role">${r}</span><p>${d}</p></div></div>`).join('')}</div></div></section>`;
+const FOUNDER={init:'VJ',name:'CA Vijay Jaju',role:'Chartered Accountant · Ex-EY',
+  creds:['Chartered Accountant','Professional experience at EY','Advisor to companies across multiple industries'],
+  expertise:['Virtual CFO Services','Fund Raising','IPO Advisory','Valuations','Strategic Finance','Statutory Audit'],
+  bio:['A Chartered Accountant and finance consultant with extensive experience in Virtual CFO services, fund raising, IPO advisory, valuations, strategic finance and statutory audit.',
+       'His professional experience at EY gives him strong grounding in financial reporting, audit, compliance and business advisory.',
+       'Having advised companies across multiple industries, he works closely with promoters and management teams to drive growth, optimise financial performance and create long-term value for stakeholders.'],
+  helps:['Raise capital through equity and debt','Improve profitability and financial performance','Strengthen financial controls and reporting','Navigate regulatory and compliance requirements']};
+const leadership=()=>`<section class="lead-sec"><div class="wrap">${secHead('','Leadership','The people on your mandate.','Senior professionals lead every engagement personally, from the first meeting to closing.')}
+  <article class="founder spot" aria-labelledby="fdr-name">
+    <div class="fd-side">
+      <span class="fd-mono" aria-hidden="true">${FOUNDER.init}</span>
+      <span class="kicker inv">Founder</span>
+      <h3 id="fdr-name">${FOUNDER.name}</h3>
+      <span class="fd-role">${FOUNDER.role}</span>
+      <ul class="fd-creds">${FOUNDER.creds.map(c=>`<li>${ic('check')}<span>${c}</span></li>`).join('')}</ul>
+    </div>
+    <div class="fd-main">
+      <p class="fd-lead">${FOUNDER.bio[0]}</p>
+      ${FOUNDER.bio.slice(1).map(t=>`<p>${t}</p>`).join('')}
+      <div class="fd-cols">
+        <div><span class="kicker">Areas of expertise</span><div class="fd-tags">${FOUNDER.expertise.map(t=>`<span>${t}</span>`).join('')}</div></div>
+        <div><span class="kicker">How he helps businesses</span><ul class="fd-helps">${FOUNDER.helps.map((t,i)=>`<li><span class="mono">${pad2(i+1)}</span>${t}</li>`).join('')}</ul></div>
+      </div>
+    </div>
+  </article>
+  <div class="team team2">${TEAM.slice(1).map(([i,n,r,d])=>`<div class="person spot"><span class="avatar">${i}</span><div><h3>${n}</h3><span class="role">${r}</span><p>${d}</p></div></div>`).join('')}</div></div></section>`;
 const sectorsSec=()=>`<section class="band band-blue"><div class="wrap sec-split">${secHead('','Sectors','Industries we work with.','Our advice is shaped by how each sector earns and spends: its working-capital cycle, its asset base and what investors look for.')}
   <div class="chips-lg">${SECTORS.map((t,i)=>`<span style="--i:${i}">${t}</span>`).join('')}</div></div></section>`;
 
@@ -1081,7 +1105,7 @@ const sectorsSec=()=>`<section class="band band-blue"><div class="wrap sec-split
     return k>0?h.slice(0,k)+fit+h.slice(k):h};
   const about=P['about-us'];P['about-us']=()=>{let h=about();
     h=h.replace(/<section class="band band-blue"><div class="wrap">(<div class="sh">.*?Who we advise)/s,leadership()+'<section class="band band-blue"><div class="wrap">$1');
-    const i=h.indexOf(leadership());return i>0?h.slice(0,i)+sectorsSec()+h.slice(i):h};
+    const i=h.indexOf('<section class="lead-sec">');return i>0?h.slice(0,i)+sectorsSec()+h.slice(i):h};
   const sv=P.services;P.services=()=>{let h=sv();const k=h.indexOf('<section><div class="wrap"><div class="faq2">');
     const band=`<section class="band band-deep" data-tiles="diag-b"><div class="wrap">${secHead('04','Our approach','Independent advice, executed by one team.','')}
   <div class="mv2"><div><span class="kicker">Independent advice</span><h3>The route that fits your stage, not the one that is easiest to sell.</h3><p>We compare equity, debt, hybrid instruments and a listing side by side, with the trade-offs in writing, before recommending one.</p></div>
