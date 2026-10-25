@@ -840,7 +840,7 @@ function addTiles(){
   const PAT=['diag-a','pair-r','none','diag-b','pair-l','none'];
   document.querySelectorAll('main .band,main .sec-proc,main .cta,main .bpanel').forEach((el,i)=>{
     if(el.querySelector(':scope>.gtile'))return;
-    // no tiles in the closing banner on The Firm and Tools & Analytics pages
+    // no tiles in the closing banner on the About and Tools & Analytics pages
     if(el.matches('.cta')&&['about-us','toolkit'].includes(route()))return;
     const pat=el.dataset.tiles||PAT[i%PAT.length];if(pat==='none')return;
     const sm=el.matches('.bpanel,.cta')?' sm':'';
@@ -883,7 +883,7 @@ function header(r){
 <header class="site" id="top"><div class="wrap hdr">
   <a class="brand" href="#home" aria-label="Beyond Matrix Capital home"><img src="${LOGO_SRC.full}" alt="Beyond Matrix Capital: Your Partner in Growth & Wealth Creation" width="1392" height="332"></a>
   <nav class="nav" aria-label="Main">
-    ${L('home','Home')}${L('about-us','The Firm')}
+    ${L('home','Home')}${L('about-us','About')}
     <div class="dd ${svcOn?'on':''}" id="dd"><button id="ddb" aria-expanded="false" aria-controls="ddm">Practices ${ic('chev')}</button>
       <div class="mega" id="ddm" hidden><div class="mega-l">${SERVICES.map((s,i)=>`<a href="#${s.slug}"><span class="mn">${pad2(i+1)}</span><span><b>${s.title}</b><small>${s.tag}</small></span></a>`).join('')}</div>
       <div class="mega-r"><span class="kicker">Not sure where to start?</span><p>Answer one question and we will point you to the right practice.</p><a class="lnk" href="#toolkit">Open the service finder ${ic('arrow')}</a><a class="lnk" href="#services">All practices ${ic('arrow')}</a></div></div></div>
@@ -893,7 +893,7 @@ function header(r){
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">${ic('menu')}</button>
 </div><div class="sprog" aria-hidden="true"><i id="sprog"></i></div></header>
 <div class="drawer-nav" id="mnav" hidden><div class="dn-top"><img src="${LOGO_SRC.full}" alt="Beyond Matrix Capital" height="44"><button class="icon-btn" id="mclose" aria-label="Close menu">${ic('x')}</button></div>
-  <a href="#home">Home</a><a href="#about-us">The Firm</a><a href="#services">Practices</a><div class="dn-sub">${SERVICES.map(s=>`<a href="#${s.slug}">${s.title}</a>`).join('')}</div><a href="#toolkit">Tools & Analytics</a><a href="#contact-us">Contact</a><a href="#admin">Staff login</a>
+  <a href="#home">Home</a><a href="#about-us">About</a><a href="#services">Practices</a><div class="dn-sub">${SERVICES.map(s=>`<a href="#${s.slug}">${s.title}</a>`).join('')}</div><a href="#toolkit">Tools & Analytics</a><a href="#contact-us">Contact</a><a href="#admin">Staff login</a>
   <a class="btn btn-ink" href="#contact-us">Request a consultation</a></div>`;
 }
 function footer(){
@@ -901,7 +901,7 @@ function footer(){
   <div class="f-grid">
     <div class="f-brand"><img src="${LOGO_SRC.white}" alt="Beyond Matrix Capital: Your Partner in Growth & Wealth Creation" width="1392" height="332"><p>${SITE.name} is a corporate finance and investment banking advisory firm helping Indian businesses raise capital, list, borrow and transact with confidence.</p></div>
     <div><h4>Practices</h4><ul>${SERVICES.map(s=>`<li><a href="#${s.slug}">${s.title}</a></li>`).join('')}</ul></div>
-    <div><h4>Firm</h4><ul><li><a href="#about-us">About the firm</a></li><li><a href="#services">All practices</a></li><li><a href="#toolkit">Tools & Analytics</a></li><li><a href="#contact-us">Contact</a></li><li><a href="#admin">Staff login</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#about-us">About us</a></li><li><a href="#services">All practices</a></li><li><a href="#toolkit">Tools & Analytics</a></li><li><a href="#contact-us">Contact</a></li><li><a href="#admin">Staff login</a></li></ul></div>
     <div><h4>Office</h4><ul class="f-office"><li>${SITE.address}</li><li class="mono">${SITE.email}</li><li>${SITE.hours}</li></ul></div>
   </div>
   <div class="f-mark" aria-hidden="true">Beyond Matrix</div>
@@ -955,7 +955,7 @@ ${processHTML()}
 <section class="alt"><div class="wrap">${faqBlock(FAQ_HOME,'Answers to common questions.','Straight answers about how we work.')}</div></section>
 ${ctaBand()}`};
 
-P['about-us']=()=>{FIGN=0;return `${pageHead('<span>The Firm</span>','About Beyondmatrix','A corporate finance partner for growing Indian businesses.','A Mumbai-based corporate finance and investment banking advisory firm connecting growing companies with institutional capital.')}
+P['about-us']=()=>{FIGN=0;return `${pageHead('<span>About</span>','About Beyondmatrix','A corporate finance partner for growing Indian businesses.','A Mumbai-based corporate finance and investment banking advisory firm connecting growing companies with institutional capital.')}
 ${kpiBand()}
 <section><div class="wrap ov-g">
   <div>${secHead('01','Overview','Bridging growing companies with institutional capital.','')}
@@ -1220,7 +1220,7 @@ const __bc=bindContact;bindContact=function(){__bc();document.querySelectorAll('
 /* ===== Router and behaviour ===== */
 const app=document.getElementById('app');
 const ROUTES=['home','about-us','services','contact-us','privacy-policy','terms-and-conditions','toolkit','admin',...SERVICES.map(s=>s.slug)];
-const TITLES={home:'Corporate Finance & Investment Banking Advisory','about-us':'About the Firm',services:'Practices','contact-us':'Contact','privacy-policy':'Privacy Policy','terms-and-conditions':'Terms & Conditions',toolkit:'Tools & Analytics',admin:'Staff Console'};
+const TITLES={home:'Corporate Finance & Investment Banking Advisory','about-us':'About Us',services:'Practices','contact-us':'Contact','privacy-policy':'Privacy Policy','terms-and-conditions':'Terms & Conditions',toolkit:'Tools & Analytics',admin:'Staff Console'};
 function route(){return (location.hash||'#home').slice(1).split('/')[0]||'home'}
 function render(keepScroll){
   const r=route();const known=ROUTES.includes(r);let body;
