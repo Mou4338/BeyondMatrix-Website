@@ -15,7 +15,16 @@ beyondmatrix-website/
 ├── public/                  ← the website (everything visitors download)
 │   ├── index.html           ← page shell, SEO tags
 │   ├── css/styles.css       ← all design and colours
-│   ├── js/app.js            ← pages, content, forms, calculators, staff console
+│   ├── js/                  ← site code, one file per job (loaded in this order by index.html)
+│   │   ├── core/utils.js        icons, formatting, storage, toast, copy
+│   │   ├── core/config.js       firm details, contact, headline figures, image paths
+│   │   ├── data/services.js     the 7 services: text, scope, benefits, form fields
+│   │   ├── data/content.js      FAQs, process, team & founder, sectors, contact form
+│   │   ├── core/api.js          inquiry validation and sending (/api/inquiry or demo)
+│   │   ├── components/          shared parts: layout (header/footer), forms, figures, sections
+│   │   ├── pages/               one file per page: home, about, services, service-detail,
+│   │   │                        service-tools, contact, toolkit, legal, admin
+│   │   └── app.js               router: shows the right page for the #link, wires up behaviour
 │   ├── images/              logos (header, footer, favicon)
 │   ├── images/logo*.png      ← company logo (navy, white, full lockup with tagline)
 │   ├── favicon.ico/.png, apple-touch-icon.png, robots.txt, sitemap.xml, 404.html
@@ -137,11 +146,16 @@ This replaces the current website on that domain.
 
 | To change | File | Search for |
 |---|---|---|
-| Email, address, hours, headline figures | `public/js/app.js` | `const SITE=` |
-| Services, features, form fields | `public/js/app.js` | `const SERVICES=` |
-| Home FAQ | `public/js/app.js` | `const FAQ_HOME=` |
-| Engagement stages | `public/js/app.js` | `const PROCESS=` |
-| Privacy Policy / Terms | `public/js/app.js` | `P['privacy-policy']` / `P['terms-and-conditions']` |
+| Email, address, hours, headline figures | `public/js/core/config.js` | `const SITE=` |
+| Services, features, form fields | `public/js/data/services.js` | the service's `slug:` |
+| Home FAQ, fees answer | `public/js/data/content.js` | `const FAQ_HOME=` / `const FEES_A=` |
+| Engagement stages | `public/js/data/content.js` | `const PROCESS=` |
+| Founder profile, team cards | `public/js/data/content.js` | `const FOUNDER=` / `const TEAM=` |
+| Contact form fields and topics | `public/js/data/content.js` | `const CONTACT_FIELDS=` / `const TOPICS=` |
+| A page's layout and sections | `public/js/pages/<page>.js` | e.g. `pages/home.js` |
+| A service page's calculator / tool | `public/js/pages/service-tools.js` | the service's slug |
+| Header menu and footer | `public/js/components/layout.js` | `function header` / `function footer` |
+| Privacy Policy / Terms | `public/js/pages/legal.js` | `P['privacy-policy']` / `P['terms-and-conditions']` |
 | Colours and fonts | `public/css/styles.css` | `--b-royal`, `--b-navy`, `--f-display` |
 | Page title and SEO description | `public/index.html` | `<title>` / `description` |
 
