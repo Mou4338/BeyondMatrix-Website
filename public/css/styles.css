@@ -1329,3 +1329,26 @@ main>section.band:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
 .fd-helps .mono{color:var(--brand);font-size:.76rem;padding-top:2px}
 .team2{grid-template-columns:1fr 1fr}
 @media (max-width:900px){.founder{grid-template-columns:1fr}.fd-cols{grid-template-columns:1fr}.team2{grid-template-columns:1fr}}
+/* ===== Team photos, RERA practice lead and case notes ===== */
+.avatar.ph{background:#fff;overflow:hidden}
+.avatar.ph img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.person .quals,.plead .quals{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
+.kpi2 small{font-size:.8rem;color:var(--muted)}
+.kpi2.accent small{color:#C7D2FF}
+.plead{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:start;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:#fff;margin:14px 0 22px}
+.plead img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--line-strong)}
+.plead h3{font-size:1.25rem}
+.plead .role{display:block;font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-top:6px}
+.plead p{color:var(--fg-2);font-size:.95rem;margin-top:8px}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.case{border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:10px;align-content:start;background:#fff}
+.case .mono{color:var(--brand);font-size:.76rem}
+.case h3{font-size:1.1rem}
+.case p{color:var(--fg-2);font-size:.92rem}
+.case ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.case li{display:flex;gap:8px;font-size:.9rem;color:var(--fg-2)}
+.case li svg{width:15px;height:15px;flex:none;margin-top:3px;color:var(--brand)}
+.case>b{display:flex;gap:8px;align-items:flex-start;padding-top:10px;border-top:1px solid var(--line);font-size:.92rem;color:var(--ink)}
+.case>b svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--good,#1E7F4F)}
+@media (max-width:760px){.cases{grid-template-columns:1fr}.plead{grid-template-columns:72px 1fr}.plead img{width:72px;height:72px}}
+.fd-photo{width:120px;height:120px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.14);margin-bottom:12px}

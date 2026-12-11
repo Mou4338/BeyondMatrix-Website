@@ -40,6 +40,7 @@ const I = {
   alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',
   spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
   globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  building:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 7h4M8 11h4M8 15h4"/>',
 };
 const ic=(n,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -50,7 +51,7 @@ const SITE={
   email:'info@beyondmatrix.in',
   address:'B Wing, 601 to 605, Raylon Arcade, Kondivita, J.B. Nagar, Andheri East, Mumbai, Maharashtra 400059',
   hours:'Mon – Sat, 10:00 – 19:00 IST',
-  stats:[{v:'12',s:'+',l:'Years of advisory experience'},{v:'₹500',s:' Cr+',l:'Capital raised for clients'},{v:'100',s:'+',l:'Active client profiles'},{v:'6',s:'',l:'Integrated practice areas'}],
+  stats:[{v:'12',s:'+',l:'Years of advisory experience'},{v:'₹500',s:' Cr+',l:'Capital raised for clients'},{v:'100',s:'+',l:'Active client profiles'},{v:'7',s:'',l:'Integrated practice areas'}],
   policyDate:'1 August 2026'
 };
 
@@ -106,6 +107,15 @@ const SERVICES=[
   features:[['Financial strategy & planning','Roadmaps aligned to business goals and capital needs.','compass'],['Business valuation','Valuation for strategic decisions, transactions and reporting.','calc'],['Modelling & forecasting','Integrated three-statement models and scenario analysis.','gauge'],['Capital structure optimisation','The right balance of debt and equity for cost and flexibility.','layers'],['Growth & expansion advisory','Financial analysis for new markets, products and capacity.','trend'],['Strategic business reviews','Margins, operating performance and working capital efficiency.','target'],['Restructuring & turnaround','Interventions for businesses under financial pressure.','shield']],
   benefits:['Better-informed decisions','Improved capital allocation','Stronger planning','Fundraise-ready financials'],
   fields:[...CORE]},
+ {slug:'rera-consulting',title:'RERA Consulting',icon:'building',art:'rera',tag:'Registration · QPR · Agents',
+  short:'MahaRERA project registration, quarterly progress reports, Form 3 and Form 5 certification, and agent registration.',
+  tagline:'RERA compliance for promoters and agents, from project registration to every quarterly and annual filing.',
+  overview:'Under the Real Estate (Regulation and Development) Act, 2016, a promoter\'s obligations do not end at registration. Progress, approvals, bookings and the project\'s designated bank account must be reported every quarter, and missed filings can freeze the account and stop sale deeds from being registered. Led by a practising Chartered Accountant, our RERA practice registers projects, certifies withdrawals and keeps every filing on time, and regularises projects that have fallen behind.',
+  features:[['Project registration','Title, 7/12 extract, commencement certificate, sanctioned plans and promoter KYC reviewed; project cost worked out; application filed and scrutiny queries answered until the certificate is issued.','building'],['Quarterly progress reports (QPR)','Forms 1, 2 and 3 collected, reconciled and uploaded with the portal update within 20 days of each quarter end.','calc'],['Form 3: CA certificate','Certificate of cost incurred, amounts realised from allottees and the amount that may be withdrawn from the designated account.','doc'],['Form 5: annual statement of accounts','Annual report on the project\'s designated account, filed within six months of the financial year end.','checkc'],['Project extension & correction','Extension of the completion date, correction of project details and change requests on the portal.','edit'],['Regularising pending compliance','Clearing past quarterly and annual filings, and applying to unfreeze the project account and lift abeyance.','shield'],['Real estate agent registration','Fresh registration and renewal for individuals, firms and companies, with competency certificate guidance.','users'],['Ongoing agent compliance','Books of account, registration number on every advertisement and agreement, and renewal tracking.','clock']],
+  benefits:['Every due date tracked','Form 3 and Form 5 signed by a practising CA','Architect and engineer data reconciled before filing','Pending compliance cleared'],
+  keyBenefits:[['Registration done right the first time','Documents and costing checked before filing, so the application is not stuck in scrutiny.'],['Designated account kept usable','Withdrawals certified on time, so the 70% account is not frozen for missed filings.'],['Sales never stop','Project kept compliant on the portal, so agreements for sale and sale deeds can be registered.']],
+  fields:[...CORE,{n:'company',l:'Company / firm name',t:'text',ac:'organization'},{n:'inquiryType',l:'What do you need help with?',t:'select',req:1,o:['New project registration','Quarterly progress report / Form 3','Form 5 annual statement of accounts','Project extension or correction','Pending compliance / frozen account','Real estate agent registration or renewal','Other']},{n:'message',l:'Project details (optional)',t:'textarea',max:1000,ph:'Project location, number of units, MahaRERA registration number if any…'}],
+  tool:'RERA applicability check & compliance calendar'},
 ];
 const SVC=Object.fromEntries(SERVICES.map(s=>[s.slug,s]));
 const STATUSES=['NEW','CONTACTED','QUALIFIED','IN_PROGRESS','CONVERTED','CLOSED','ON_HOLD'];
@@ -209,7 +219,7 @@ function formHTML(slug,fields,title,sub,note){
     <p class="form-note">${ic('lock')} Shared only with our advisory team. No engagement is created until agreed in writing.</p>
   </form></div></div>`;
 }
-const CONTACT_FIELDS=[{n:'fullName',l:'Full name',t:'text',req:1,ac:'name'},{n:'email',l:'Email',t:'email',req:1,ac:'email'},{n:'phone',l:'Phone (optional)',t:'tel',ac:'tel'},{n:'company',l:'Company (optional)',t:'text'},{n:'subject',l:'Subject',t:'select',req:1,o:['General inquiry','IPO Advisory','Fund Raising','Debt Advisory','Virtual CFO Services','Mergers & Acquisitions','Corporate Finance Advisory','Media / partnerships']},{n:'message',l:'Message',t:'textarea',req:1,max:1500}];
+const CONTACT_FIELDS=[{n:'fullName',l:'Full name',t:'text',req:1,ac:'name'},{n:'email',l:'Email',t:'email',req:1,ac:'email'},{n:'phone',l:'Phone (optional)',t:'tel',ac:'tel'},{n:'company',l:'Company (optional)',t:'text'},{n:'subject',l:'Subject',t:'select',req:1,o:['General inquiry','IPO Advisory','Fund Raising','Debt Advisory','Virtual CFO Services','Mergers & Acquisitions','Corporate Finance Advisory','RERA Consulting','Media / partnerships']},{n:'message',l:'Message',t:'textarea',req:1,max:1500}];
 
 /* --- legal-data+toolkit --- */
 P['privacy-policy']=()=>legal('Privacy Policy','Privacy Policy',[
@@ -258,7 +268,7 @@ P.toolkit=()=>`${pageHead('<span>Tools & Analytics</span>','Tools & Analytics','
   </div>
   <div class="tool" id="finder" style="grid-column:1/-1">
     <div class="tool-head"><span class="ico-box">${ic('compass')}</span><div><h3>Service finder</h3><span class="muted" style="font-size:.88rem">Tell us your goal and we'll point you to the right team</span></div></div>
-    <div class="seg" id="goalSeg">${[['grow','Raise growth capital'],['list','List on an exchange'],['borrow','Borrow / refinance'],['cfo','Get finance leadership'],['deal','Buy, sell or merge'],['plan','Plan strategy & valuation']].map(([v,l])=>`<label><input type="radio" name="goal" value="${v}"> ${l}</label>`).join('')}</div>
+    <div class="seg" id="goalSeg">${[['grow','Raise growth capital'],['list','List on an exchange'],['borrow','Borrow / refinance'],['cfo','Get finance leadership'],['deal','Buy, sell or merge'],['plan','Plan strategy & valuation'],['rera','Register or regularise a real estate project']].map(([v,l])=>`<label><input type="radio" name="goal" value="${v}"> ${l}</label>`).join('')}</div>
     <div class="finder-res" id="finderRes" aria-live="polite"><span class="muted">Pick a goal to see the recommended service.</span></div>
   </div>
 </div></section>${ctaBand()}`;
@@ -345,7 +355,7 @@ function drawer(l){
   <dl class="kv"><dt>Email</dt><dd>${esc(l.email)}</dd><dt>Phone</dt><dd>${esc(l.phone)||'—'}</dd><dt>Company</dt><dd>${esc(l.company)||'—'}</dd>${fd.map(([k,v])=>`<dt>${esc(k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase()))}</dt><dd>${esc(v)}</dd>`).join('')}<dt>Message</dt><dd>${esc(l.message)||'—'}</dd><dt>Source page</dt><dd class="mono">${esc(l.source)}</dd><dt>Received</dt><dd>${new Date(l.createdAt).toLocaleString('en-IN')}</dd><dt>Consent</dt><dd>${l.consent?'Acknowledged '+new Date(l.consent.at).toLocaleString('en-IN'):(l.demo?'Demo':'—')}</dd></dl>
   <div class="panel-c"><h3>Update</h3>
     <div class="field"><label for="dst">Move to status</label><select id="dst"><option value="">Choose next stage…</option>${(TRANSITIONS[l.status]||[]).map(s=>`<option value="${s}">${slabel(s)}</option>`).join('')}</select><span class="sub">Only valid next stages from ${slabel(l.status)} are listed.</span></div>
-    <div class="field"><label for="das">Assigned to</label><select id="das">${['','R. Jaju','Advisory desk','Debt team','IPO team'].map(a=>`<option value="${a}" ${l.assignedTo===a?'selected':''}>${a||'Unassigned'}</option>`).join('')}</select></div>
+    <div class="field"><label for="das">Assigned to</label><select id="das">${['','R. Jaju','V. Dixit','Advisory desk','Debt team','IPO team','RERA team'].map(a=>`<option value="${a}" ${l.assignedTo===a?'selected':''}>${a||'Unassigned'}</option>`).join('')}</select></div>
     <div class="field"><label for="dnote">Internal note</label><textarea id="dnote" maxlength="600" placeholder="Visible to staff only"></textarea></div>
     <button class="btn btn-primary btn-sm" id="dsave" style="justify-self:start">Save changes</button></div>
   ${l.notes?.length?`<div><h3 style="font-size:1rem;margin-bottom:8px">Internal notes</h3><ul class="timeline">${l.notes.map(n=>`<li><time>${new Date(n.at).toLocaleString('en-IN')} · ${esc(n.by)}</time>${esc(n.t)}</li>`).join('')}</ul></div>`:''}
@@ -412,7 +422,7 @@ function bindTools(){
   const score=()=>{let s=0,a=0;Q.forEach((q,i)=>{const v=box.querySelector(`[name=iq${i}]:checked`);if(v){a++;s+=q[2][+v.value]}});ipoScore.textContent=s+' / 100';ipoBar.style.width=s+'%';
     ipoRes.innerHTML=a<Q.length?`<span class="muted">${Q.length-a} question${Q.length-a>1?'s':''} left.</span>`:s>=80?`<b>Strong foundation.</b><span>You may be ready to begin formal IPO preparation. An adviser can map platform choice (SME or Mainboard) and a realistic timeline.</span><a class="btn btn-primary btn-sm" style="justify-self:start" href="#ipo-advisory">Request IPO consultation</a>`:s>=50?`<b>Good progress, some gaps.</b><span>A readiness assessment would identify what to close first, typically governance and restated financials.</span><a class="btn btn-primary btn-sm" style="justify-self:start" href="#ipo-advisory">Book a readiness review</a>`:`<b>Early stage.</b><span>Start with financial discipline and governance. Our Virtual CFO team often prepares companies 12–24 months ahead of an IPO.</span><a class="btn btn-primary btn-sm" style="justify-self:start" href="#virtual-cfo-services">Explore Virtual CFO</a>`};
   box.addEventListener('change',score);score();
-  const M={grow:'fund-raising',list:'ipo-advisory',borrow:'debt-advisory',cfo:'virtual-cfo-services',deal:'mergers-acquisitions',plan:'corporate-finance-advisory'};
+  const M={grow:'fund-raising',list:'ipo-advisory',borrow:'debt-advisory',cfo:'virtual-cfo-services',deal:'mergers-acquisitions',plan:'corporate-finance-advisory',rera:'rera-consulting'};
   document.getElementById('goalSeg').addEventListener('change',e=>{const s=SVC[M[e.target.value]];finderRes.innerHTML=`<span class="eyebrow">Recommended</span><b style="font-family:var(--f-display);font-size:1.2rem">${s.title}</b><span>${s.short}</span><div class="benefit-row">${s.features.slice(0,3).map(f=>`<span class="pill" style="background:var(--surface)">${ic('check')} ${f[0]}</span>`).join('')}</div><a class="btn btn-primary btn-sm" style="justify-self:start" href="#${s.slug}">Go to ${s.title} ${ic('arrow')}</a>`});
 }
 
@@ -579,7 +589,7 @@ function bindProcess(){
 
 /* --- faq-data --- */
 const FAQ_HOME=[['Does submitting an inquiry create an engagement?','No. An inquiry starts a conversation. An engagement begins only when both sides sign a written mandate setting out scope and fees.'],['Is the information I share kept confidential?','Yes. Inquiries are visible only to our advisory team and are used solely to respond to you. Transaction details are handled on a strict need-to-know basis.'],['Do you work with early-stage companies?','Yes. Our fund raising practice supports angel and early venture rounds, and our Virtual CFO team often helps younger companies build the reporting investors expect.'],['Can you help if a bank has already declined our loan?','Often, yes. We review why, restructure the proposal and approach lenders whose credit appetite matches your profile. We cannot guarantee approval.'],['How are your fees structured?','Fees depend on the mandate. Most combine a fixed component with a success-linked component, agreed in writing before work begins.']];
-const NEEDS=[['Looking to secure growth capital or plan an IPO?','We help with fundraising strategy, IPO documentation, regulatory filings and investor introductions.',['fund-raising','ipo-advisory']],['Need financial leadership without a full-time CFO?','Our Virtual CFO team handles planning, cash flow, budgeting, MIS reports and compliance oversight.',['virtual-cfo-services']],['Looking for business loans or lower interest rates?','We arrange working capital, term loans and project funding, and refinance expensive debt.',['debt-advisory']],['Buying, selling or merging a business?','Valuation, due diligence, negotiation and transaction support from first approach to close.',['mergers-acquisitions','corporate-finance-advisory']]];
+const NEEDS=[['Looking to secure growth capital or plan an IPO?','We help with fundraising strategy, IPO documentation, regulatory filings and investor introductions.',['fund-raising','ipo-advisory']],['Need financial leadership without a full-time CFO?','Our Virtual CFO team handles planning, cash flow, budgeting, MIS reports and compliance oversight.',['virtual-cfo-services']],['Looking for business loans or lower interest rates?','We arrange working capital, term loans and project funding, and refinance expensive debt.',['debt-advisory']],['Buying, selling or merging a business?','Valuation, due diligence, negotiation and transaction support from first approach to close.',['mergers-acquisitions','corporate-finance-advisory']],['Developing a real estate project or behind on RERA filings?','Project registration, quarterly progress reports, Form 3 and Form 5 certification, extensions, and clearing pending compliance on MahaRERA.',['rera-consulting']]];
 
 /* --- api-hook --- */
 /* ===== Live deployment: send inquiries to /api/inquiry (Vercel), fall back to browser demo mode ===== */
@@ -639,7 +649,7 @@ const CIBIL=['Below 600','600 – 649','650+','700+','750+','800+','Don\'t know'
 
 /* ---------- shared bits ---------- */
 const v7Range=(id,label,unit,min,max,step,val)=>`<div class="range"><div class="top"><label for="${id}">${label}</label><b id="${id}v"></b></div><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" data-unit="${unit}"></div>`;
-const v7Lbl=el=>{const u=el.dataset.unit,v=+el.value;return u==='₹ Cr'?'₹'+v.toLocaleString('en-IN')+' Cr':u==='%'?v+'%':u==='x'?v+'x':u==='days'?v+' days':u==='yrs'?v+' yrs':String(v)};
+const v7Lbl=el=>{const u=el.dataset.unit,v=+el.value;return u==='₹ Cr'?'₹'+v.toLocaleString('en-IN')+' Cr':u==='%'?v+'%':u==='x'?v+'x':u==='days'?v+' days':u==='yrs'?v+' yrs':u==='sq m'?v.toLocaleString('en-IN')+' sq m':u==='units'?v+(v===1?' unit':' units'):String(v)};
 const crf=v=>'₹'+(Math.abs(v)>=100?Math.round(v).toLocaleString('en-IN'):v.toFixed(1))+' Cr';
 const flag=(lvl,txt)=>`<span class="flag f-${lvl}">${lvl==='good'?ic('checkc'):ic('alert')}${txt}</span>`;
 const stepper=(id,steps)=>`<div class="vstep" id="${id}"><div class="vstep-rail" role="tablist">${steps.map((s,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}"><span>${i+1}</span>${s[0]}</button>`).join('')}</div><div class="vstep-panel" aria-live="polite"><b>${steps[0][0]}</b><p>${steps[0][1]}</p></div></div>`;
@@ -649,6 +659,14 @@ function bindStepper(id,steps){const r=document.getElementById(id);if(!r)return;
 /* ---------- per-service tools ---------- */
 const IPO_STEPS=[['Readiness assessment','Diagnose financials, compliance, structure and equity story; agree a realistic listing plan.'],['Restatement & governance','Restated financials, independent directors, board committees and internal financial controls.'],['Team & documentation','Appoint merchant banker, legal counsel and registrar; prepare the draft offer document.'],['Regulatory approvals','Filings and observations with SEBI, the exchange and the ROC.'],['Marketing & pricing','Investor meetings, anchor book and price band.'],['Listing & after-care','Listing day, then ongoing disclosure and investor relations.']];
 const MA_STEPS=[['Origination','Define strategy, screen targets or buyers, approach confidentially.'],['Valuation','Independent valuation and synergy case to set the negotiating range.'],['Due diligence','Quality of earnings, legal and tax review, liabilities and risks.'],['Structuring & negotiation','Deal structure, consideration and key terms in a term sheet.'],['Definitive agreements','SPA, SHA and related documents drafted and negotiated.'],['Approvals & closing','Regulatory approvals, conditions precedent and completion.'],['Integration','Post-deal integration plan so the value case is delivered.']];
+const RERA_FORMS=[['Form 1','Architect','Percentage of physical completion of the project work.'],['Form 2','Engineer','Actual cost incurred on construction and the cost still to be incurred.'],['Form 3','Chartered Accountant','Cost incurred, amounts realised from allottees and the amount that may be withdrawn from the designated account.'],['Form 4','Architect','Completion of the project, issued at the end.'],['Form 5','Chartered Accountant','Annual report on the statement of accounts of the designated account, within six months of the financial year end.']];
+const RERA_PEN=[['Up to 10%','of the estimated project cost, for not registering a project'],['Up to 5%','of the estimated project cost, for other contraventions'],['Up to 3 yrs','imprisonment, or a further fine of up to 10%, for continued default']];
+const RERA_DUE=()=>{const t=new Date();t.setHours(0,0,0,0);const y=t.getFullYear(),q=[];
+  for(const yy of [y,y+1]){q.push([new Date(yy,0,20),'Oct – Dec '+(yy-1)],[new Date(yy,3,20),'Jan – Mar '+yy],[new Date(yy,6,20),'Apr – Jun '+yy],[new Date(yy,9,20),'Jul – Sep '+yy])}
+  const nq=q.filter(([d])=>d>=t).sort((a,b)=>a[0]-b[0])[0];
+  let f5=new Date(y,8,30);if(f5<t)f5=new Date(y+1,8,30);const fy=f5.getFullYear();
+  const days=d=>Math.round((d-t)/864e5),fmt=d=>d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear(),left=n=>n===0?'Due today':n+' day'+(n>1?'s':'')+' left';
+  return [['Next QPR (Forms 1, 2, 3)',fmt(nq[0]),'Quarter '+nq[1]+' · '+left(days(nq[0])),true],['Next Form 5',fmt(f5),'FY '+(fy-1)+'–'+String(fy).slice(2)+' · '+left(days(f5))],['Every year','4 QPRs + 1 Form 5','Per registered project']]};
 const TOOLS={
  'ipo-advisory':()=>`<div class="cmp"><table><thead><tr><th></th><th>SME platform</th><th>Mainboard</th></tr></thead><tbody>${[['Best suited for','Growing SMEs building a public-market track record','Larger, established companies seeking deep liquidity'],['Exchange platform','BSE SME / NSE Emerge','BSE / NSE main board'],['Investor base','HNIs, retail and select institutions','Broad institutional, HNI and retail participation'],['Compliance load','Scaled to SME listing norms','Full listed-company disclosure and governance'],['Growth path','Can migrate to the main board once eligible','Access to the deepest public capital pool']].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
   <p class="disclaim">Indicative comparison. Eligibility depends on SEBI and exchange criteria at the time of filing.</p>
@@ -667,6 +685,15 @@ const TOOLS={
  'mergers-acquisitions':()=>`<div class="tool2"><div class="st-controls">${v7Range('vE','Annual EBITDA','₹ Cr',1,500,1,20)}${v7Range('vL','Low multiple (EV/EBITDA)','x',3,25,0.5,7)}${v7Range('vH','High multiple (EV/EBITDA)','x',4,30,0.5,11)}${v7Range('vD','Net debt (debt minus cash)','₹ Cr',-100,500,1,15)}</div>
   <div class="st-out"><div class="kpi-row"><div class="kpi2 accent"><span>Enterprise value range</span><b id="vEV"></b></div><div class="kpi2"><span>Equity value range</span><b id="vEq"></b></div><div class="kpi2"><span>Mid-point equity</span><b id="vMid"></b></div></div><div class="vrange" id="vBar"></div><p class="disclaim">Multiples-based indication only. A formal valuation also weighs DCF, comparable deals, synergies and diligence findings.</p></div></div>
   <span class="xp-h">The deal lifecycle: select a stage</span>${stepper('maSteps',MA_STEPS)}`,
+ 'rera-consulting':()=>`<span class="xp-h">Does your project need RERA registration?</span>
+  <div class="tool2"><div class="st-controls">${v7Range('rL','Land area of the project','sq m',100,10000,50,800)}${v7Range('rU','Apartments / plots proposed (all phases)','units',1,300,1,24)}
+   <div class="range"><div class="top"><label id="rOCl">Completion / occupancy certificate received?</label></div><div class="seg" id="rOC" role="radiogroup" aria-labelledby="rOCl"><label><input type="radio" name="roc" value="0" checked> Not yet</label><label><input type="radio" name="roc" value="1"> Yes</label></div></div></div>
+  <div class="st-out"><div class="finder-res" id="rRes" aria-live="polite"></div><p class="disclaim">Indicative, based on Section 3 of the RERA Act, 2016: projects on land up to 500 sq m with up to 8 apartments (all phases counted together) are exempt. Plotted, redevelopment and phased projects need a case-by-case review.</p></div></div>
+  <span class="xp-h">Your next MahaRERA due dates</span><div class="kpi-row" id="rNext"></div>
+  <div class="cmp"><table><thead><tr><th>Form</th><th>Certified by</th><th>What it covers</th></tr></thead><tbody>${RERA_FORMS.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+  <p class="disclaim">We sign Form 3 and Form 5. Form 1 and Form 2 data is collected from your architect and engineer and reconciled before filing.</p>
+  <span class="xp-h">What non-compliance can cost</span><div class="kpi-row">${RERA_PEN.map(([v,t])=>`<div class="kpi2"><b>${v}</b><small>${t}</small></div>`).join('')}</div>
+  <p class="disclaim">Maximum penalties under Sections 59 and 61 of the RERA Act, 2016. In practice MahaRERA can first place the project in abeyance, freeze the designated bank account and stop registration of agreements for sale.</p>`,
  'corporate-finance-advisory':()=>`<div class="tool2"><div class="st-controls">${v7Range('hR','Annual revenue','₹ Cr',5,1000,5,80)}${v7Range('hE','EBITDA','₹ Cr',-20,300,1,10)}${v7Range('hD','Total debt','₹ Cr',0,500,1,25)}${v7Range('hC','Cash & equivalents','₹ Cr',0,200,1,5)}${v7Range('hDr','Debtor days','days',0,180,5,75)}${v7Range('hIn','Inventory days','days',0,180,5,60)}${v7Range('hCr','Creditor days','days',0,180,5,45)}</div>
   <div class="st-out"><div class="hc" id="hcOut"></div><p class="disclaim">Indicative thresholds for discussion. Healthy levels vary by sector.</p></div></div>`};
 const BIND={
@@ -690,6 +717,14 @@ const BIND={
  'mergers-acquisitions':()=>{bindStepper('maSteps',MA_STEPS);const ids=['vE','vL','vH','vD'];const f=()=>{if(+vH.value<+vL.value)vH.value=vL.value;ids.forEach(i=>document.getElementById(i+'v').textContent=v7Lbl(document.getElementById(i)));
    const e=+vE.value,lo=e*+vL.value,hi=e*+vH.value,d=+vD.value,el=lo-d,eh=hi-d;vEV.textContent=crf(lo)+' – '+crf(hi);vEq.textContent=crf(el)+' – '+crf(eh);vMid.textContent=crf((el+eh)/2);
    const mx=Math.max(hi,1);vBar.innerHTML=`<div class="vr-track"><i class="vr-ev" style="left:${lo/mx*100}%;width:${(hi-lo)/mx*100}%"></i></div><div class="vr-lbl"><span>EV ${crf(lo)}</span><span>${crf(hi)}</span></div>`};ids.forEach(i=>document.getElementById(i).addEventListener('input',f));f()},
+ 'rera-consulting':()=>{const ids=['rL','rU'];const f=()=>{ids.forEach(i=>document.getElementById(i+'v').textContent=v7Lbl(document.getElementById(i)));
+   const L=+rL.value,U=+rU.value,oc=document.querySelector('[name=roc]:checked').value==='1',big=L>500||U>8;
+   const [h,d,go]=oc?['Generally outside RERA registration','A project that has already received its completion or occupancy certificate generally does not need fresh registration. Ongoing obligations on registered projects and agents still apply.',0]
+     :big?['RERA registration required',`${L>500?'Land exceeds 500 sq m':'More than 8 apartments are proposed'}, so the project must be registered before it is advertised, marketed, booked or sold, and then reported every quarter.`,1]
+     :['Likely exempt from registration','Land is within 500 sq m and no more than 8 apartments are proposed across all phases. Confirm before marketing, as phases are counted together.',0];
+   rRes.innerHTML=`<span class="eyebrow">Indicative result</span><b style="font-family:var(--f-display);font-size:1.1rem">${h}</b><span>${d}</span>${go?`<a class="btn btn-primary btn-sm" style="justify-self:start" href="#contact-us">Discuss registration ${ic('arrow')}</a>`:''}`};
+   ids.forEach(i=>document.getElementById(i).addEventListener('input',f));rOC.addEventListener('change',f);f();
+   rNext.innerHTML=RERA_DUE().map(([t,v,n,a])=>`<div class="kpi2${a?' accent':''}"><span>${t}</span><b>${v}</b><small>${n}</small></div>`).join('')},
  'corporate-finance-advisory':()=>{const ids=['hR','hE','hD','hC','hDr','hIn','hCr'];const f=()=>{ids.forEach(i=>document.getElementById(i+'v').textContent=v7Lbl(document.getElementById(i)));
    const R=+hR.value,E=+hE.value,nd=+hD.value-+hC.value,m=E/R*100,lev=E>0?nd/E:Infinity,ccc=+hDr.value+ +hIn.value-+hCr.value;
    const L=(v,g,w)=>v<=g?'good':v<=w?'watch':'act';
@@ -703,7 +738,7 @@ const BIND={
 const AUD=[['spark','Early-stage businesses','Angel and early venture rounds, pitch decks and the finance basics investors expect.','fund-raising'],['trend','Growth companies','Growth capital, debt and a Virtual CFO to scale with control.','virtual-cfo-services'],['bank','Mid-market enterprises','Debt syndication, capital structure, acquisitions and strategic investors.','debt-advisory'],['bell','Pre-IPO companies','Readiness, governance, restated financials and pre-IPO placements.','ipo-advisory']];
 
 /* --- topics --- */
-const TOPICS=['IPO Advisory','Fund Raising','Debt Advisory','Virtual CFO Services','Mergers & Acquisitions','Corporate Finance Advisory','General inquiry'];
+const TOPICS=['IPO Advisory','Fund Raising','Debt Advisory','Virtual CFO Services','Mergers & Acquisitions','Corporate Finance Advisory','RERA Consulting','General inquiry'];
 
 /* --- bindContact --- */
 function bindContact(){document.querySelectorAll('.topic').forEach(b=>b.onclick=()=>{document.querySelectorAll('.topic').forEach(x=>x.classList.toggle('on',x===b));const sel=document.getElementById('f-contact-subject');if(sel){sel.value=b.dataset.topic==='General inquiry'?'General inquiry':b.dataset.topic;sel.dispatchEvent(new Event('input',{bubbles:true}))}
@@ -711,7 +746,7 @@ function bindContact(){document.querySelectorAll('.topic').forEach(b=>b.onclick=
   document.querySelectorAll('.help [data-copy]').forEach(b=>b.onclick=()=>copyText(b.dataset.copy))}
 /* ===== Figures: precise, computed SVG charts in a research-report style (no stock imagery) ===== */
 const STAGES=['Founding','Early','Growth','Mid-market','Pre-IPO','Listed'];
-const SPANS=[['corporate-finance-advisory',0,5],['fund-raising',1,3],['virtual-cfo-services',1,4],['debt-advisory',2,5],['mergers-acquisitions',3,5],['ipo-advisory',4,5]];
+const SPANS=[['corporate-finance-advisory',0,5],['fund-raising',1,3],['virtual-cfo-services',1,4],['debt-advisory',2,5],['mergers-acquisitions',3,5],['ipo-advisory',4,5],['rera-consulting',0,5]];
 let FIGN=0;
 const figure=(svg,cap,note='Illustrative')=>`<figure class="fig"><div class="fig-body">${svg}</div><figcaption><b>Figure ${++FIGN}</b><span>${cap}</span>${note?`<em>${note}</em>`:''}</figcaption></figure>`;
 const fmt1=v=>(Math.round(v*10)/10).toLocaleString('en-IN',{minimumFractionDigits:1,maximumFractionDigits:1});
@@ -733,7 +768,7 @@ function lifecycleFig(){
   s+=STAGES.map((st,i)=>`<text class="lc-st" data-i="${i}" x="${xc(i)}" y="${top+ch+24}" text-anchor="middle">${st}</text>`).join('');
   s+=`<line class="gl strong" x1="${pl}" x2="${W-pr}" y1="${top+ch}" y2="${top+ch}"/>`;
   SPANS.forEach(([slug,a,b],k)=>{const yy=rowY(k);
-    s+=`<text class="lc-lbl" x="${pl-12}" y="${yy+5}" text-anchor="end">${SVC[slug].title.replace(' Advisory','').replace('Virtual CFO Services','Virtual CFO').replace('Mergers & Acquisitions','M&A')}</text>`;
+    s+=`<text class="lc-lbl" x="${pl-12}" y="${yy+5}" text-anchor="end">${SVC[slug].title.replace(' Advisory','').replace('Virtual CFO Services','Virtual CFO').replace('Mergers & Acquisitions','M&A').replace('RERA Consulting','RERA')}</text>`;
     s+=`<line class="lc-track" x1="${pl+6}" x2="${W-pr-6}" y1="${yy}" y2="${yy}"/>`;
     s+=`<a href="#${slug}"><rect class="lc-bar" data-a="${a}" data-b="${b}" x="${pl+cw*a+6}" y="${yy-7}" width="${cw*(b-a+1)-12}" height="14" rx="3"><title>${SVC[slug].title}: ${STAGES[a]} to ${STAGES[b]}</title></rect></a>`});
   s+=STAGES.map((st,i)=>`<rect class="lc-hit" data-i="${i}" x="${pl+cw*i}" y="${top-14}" width="${cw}" height="${H-top-6}" tabindex="0" aria-label="${st} stage"><title>${st}</title></rect>`).join('');
@@ -791,6 +826,16 @@ const FIGS={
      if(i<3){const nx=x+bw,ny=y(i===0?ev:i===1?ev-debt:eq);s+=`<line class="conn" x1="${nx}" x2="${nx+gap}" y1="${ny}" y2="${ny}"/>`}});
    s+=`<text class="note" x="${pl}" y="${t-14}">EBITDA ₹${ebitda} Cr × ${mult.toFixed(1)}x EV/EBITDA</text><text class="ax" x="${W-pr}" y="${t-14}" text-anchor="end">₹ Cr</text><line class="gl strong" x1="${pl}" x2="${W-pr}" y1="${t+ch}" y2="${t+ch}"/>`;
    return s+'</svg>'},
+ 'rera-consulting':()=>{const M=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'],W=560,H=290,pl=92,pr=16,t=40,cw=(W-pl-pr)/12,x=m=>pl+cw*m;
+   const rows=[['QPR due',122,[[0+19/30,'20 Apr','Q4 of previous FY'],[3+19/31,'20 Jul','Q1 Apr–Jun'],[6+19/31,'20 Oct','Q2 Jul–Sep'],[9+19/31,'20 Jan','Q3 Oct–Dec']],'s1'],['Form 5',200,[[6,'30 Sep','Annual statement of accounts']],'s3']];
+   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="MahaRERA filing calendar: quarterly progress reports due 20 April, 20 July, 20 October and 20 January, and Form 5 due 30 September">`;
+   ['Q1','Q2','Q3','Q4'].forEach((q,i)=>{s+=`<rect x="${x(i*3)}" y="${t}" width="${cw*3}" height="${H-t-44}" fill="${i%2?'var(--paper)':'transparent'}"/><text class="ax" x="${x(i*3)+cw*1.5}" y="${t-14}" text-anchor="middle">${q}</text>`});
+   for(let m=0;m<=12;m++)s+=`<line class="gl" x1="${x(m)}" x2="${x(m)}" y1="${t}" y2="${H-44}"/>`;
+   M.forEach((m,i)=>s+=`<text class="ax" x="${x(i)+cw/2}" y="${H-26}" text-anchor="middle">${m}</text>`);
+   s+=`<line class="gl strong" x1="${pl}" x2="${W-pr}" y1="${H-44}" y2="${H-44}"/><text class="ax" x="${pl}" y="${H-8}">Financial year: April to March</text>`;
+   rows.forEach(([n,yy,pts,c])=>{s+=`<text class="lbl b" x="${pl-12}" y="${yy+4}" text-anchor="end">${n}</text><line class="conn" x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}"/>`;
+     pts.forEach(([m,d,tip],k)=>{const cx=x(m);s+=`<rect class="${c}" x="${cx-7}" y="${yy-7}" width="14" height="14" rx="2" transform="rotate(45 ${cx} ${yy})"><title>${d}: ${tip}</title></rect><text class="val" x="${cx}" y="${yy-16}" text-anchor="middle">${d}</text>`})});
+   return s+'</svg>'},
  'corporate-finance-advisory':()=>{const tax=0.252,ds=[];for(let d=0;d<=0.7001;d+=0.025)ds.push(+d.toFixed(3));
    const ke=d=>15+9*(d/(1-d))*0.5, kd=d=>(9+8*d*d)*(1-tax), w=d=>(1-d)*ke(d)+d*kd(d);
    let best=ds[0];ds.forEach(d=>{if(w(d)<w(best))best=d});
@@ -804,9 +849,9 @@ const FIGS={
    const end=0.7;s+=`<text class="dl" x="${x(end)+8}" y="${y(ke(end))+4}">Cost of equity</text><text class="dl" x="${x(end)+8}" y="${y(kd(end))}">Cost of debt</text><text class="ax" x="${x(end)+8}" y="${y(kd(end))+14}">(after tax)</text><text class="dl b" x="${x(end)+8}" y="${y(w(end))+4}">WACC</text>`;
    s+=`<line class="thr" x1="${x(best)}" x2="${x(best)}" y1="${y(w(best))}" y2="${t+ch}"/><circle class="pt-key" cx="${x(best)}" cy="${y(w(best))}" r="6"><title>Lowest WACC ${w(best).toFixed(1)}% at ${Math.round(best*100)}% debt</title></circle><text class="note" x="${x(best)}" y="${y(w(best))-14}" text-anchor="middle">Lowest WACC ${w(best).toFixed(1)}%</text>`;
    return s+'</svg>'}};
-const FIG_CAP={'ipo-advisory':'Indicative sequencing of an IPO programme, from mandate to listing day','fund-raising':'Ownership before and after a ₹25 Cr raise at ₹100 Cr pre-money valuation','debt-advisory':'Total interest on a ₹10 Cr, 5-year term loan at three interest rates','virtual-cfo-services':'13-week cash-flow forecast: a shortfall is flagged weeks before it happens','mergers-acquisitions':'Bridge from enterprise value to equity value','corporate-finance-advisory':'How leverage changes the cost of capital, and where WACC is lowest'};
+const FIG_CAP={'ipo-advisory':'Indicative sequencing of an IPO programme, from mandate to listing day','fund-raising':'Ownership before and after a ₹25 Cr raise at ₹100 Cr pre-money valuation','debt-advisory':'Total interest on a ₹10 Cr, 5-year term loan at three interest rates','virtual-cfo-services':'13-week cash-flow forecast: a shortfall is flagged weeks before it happens','mergers-acquisitions':'Bridge from enterprise value to equity value','corporate-finance-advisory':'How leverage changes the cost of capital, and where WACC is lowest','rera-consulting':'A MahaRERA project\'s filing year: four quarterly progress reports and one annual Form 5'};
 /* ===== Signature design elements: ribbon, bento, network, spotlight, reveal ===== */
-const RIBBON=[['SME IPO','ipo-advisory'],['Mainboard IPO','ipo-advisory'],['Pre-IPO placement','ipo-advisory'],['Angel & seed','fund-raising'],['Series A to C','fund-raising'],['Private equity','fund-raising'],['Working capital','debt-advisory'],['Term loans','debt-advisory'],['Project finance','debt-advisory'],['Loan against property','debt-advisory'],['MIS & FP&A','virtual-cfo-services'],['Cash-flow management','virtual-cfo-services'],['Buy-side M&A','mergers-acquisitions'],['Sell-side M&A','mergers-acquisitions'],['Business valuation','mergers-acquisitions'],['Capital structure','corporate-finance-advisory'],['Financial modelling','corporate-finance-advisory'],['Restructuring','corporate-finance-advisory']];
+const RIBBON=[['SME IPO','ipo-advisory'],['Mainboard IPO','ipo-advisory'],['Pre-IPO placement','ipo-advisory'],['Angel & seed','fund-raising'],['Series A to C','fund-raising'],['Private equity','fund-raising'],['Working capital','debt-advisory'],['Term loans','debt-advisory'],['Project finance','debt-advisory'],['Loan against property','debt-advisory'],['MIS & FP&A','virtual-cfo-services'],['Cash-flow management','virtual-cfo-services'],['Buy-side M&A','mergers-acquisitions'],['Sell-side M&A','mergers-acquisitions'],['Business valuation','mergers-acquisitions'],['Capital structure','corporate-finance-advisory'],['Financial modelling','corporate-finance-advisory'],['Restructuring','corporate-finance-advisory'],['RERA registration','rera-consulting'],['QPR & Form 3','rera-consulting'],['Form 5 audit','rera-consulting']];
 const ribbon=()=>{const row=RIBBON.map(([t,s])=>`<a href="#${s}">${t}</a><i aria-hidden="true">/</i>`).join('');
   return `<div class="ribbon" aria-label="Mandate types we advise on"><span class="rb-tag">Mandates</span><div class="rb-view"><div class="rb-track">${row}<span aria-hidden="true" class="rb-dup">${row}</span></div></div></div>`};
 
@@ -913,7 +958,7 @@ const pageHead=(crumb,kicker,title,lead,fig='')=>`<section class="phd">${phdLine
 const secHead=(num,kicker,title,lead='')=>`<div class="sh">${num?`<span class="sh-n">${num}</span>`:''}<div class="sh-b"><span class="kicker">${kicker}</span><h2>${title}</h2>${lead?`<p>${lead}</p>`:''}</div></div>`;
 const svcHead=(k,t,l)=>secHead('',k,t,l);
 const ctaBand=(h='Discuss your next financial decision in confidence.',p='Tell us where the business is headed. A senior adviser reviews every inquiry and replies within one business day.')=>`<section class="cta-sec"><div class="wrap"><div class="cta"><div><span class="kicker inv">Next step</span><h2>${h}</h2><p>${p}</p></div><div class="cta-a"><a class="btn btn-white" href="#contact-us">Request a consultation ${ic('arrow')}</a><a class="btn btn-line-inv" href="#toolkit">Use the tools</a></div></div></div></section>`;
-const kpiBand=()=>`<section class="kband-sec"><div class="wrap"><div class="kband">${[['12','+','Years of advisory experience'],['₹500',' Cr+','Capital raised for clients'],['100','+','Active client profiles'],['6','','Integrated practice areas']].map(([v,s,l])=>`<div class="kpi-c"><b class="num" data-count="${v.replace(/[^\d]/g,'')}" data-pre="${v.replace(/\d/g,'')}" data-suf="${s}">${v}${s}</b><span>${l}</span></div>`).join('')}</div><p class="src">Figures as reported by Beyondmatrix Capital.</p></div></section>`;
+const kpiBand=()=>`<section class="kband-sec"><div class="wrap"><div class="kband">${[['12','+','Years of advisory experience'],['₹500',' Cr+','Capital raised for clients'],['100','+','Active client profiles'],['7','','Integrated practice areas']].map(([v,s,l])=>`<div class="kpi-c"><b class="num" data-count="${v.replace(/[^\d]/g,'')}" data-pre="${v.replace(/\d/g,'')}" data-suf="${s}">${v}${s}</b><span>${l}</span></div>`).join('')}</div><p class="src">Figures as reported by Beyondmatrix Capital.</p></div></section>`;
 const practiceTable=(full)=>`<div class="ptable">${SERVICES.map((s,i)=>`<a class="prow spot" href="#${s.slug}"><span class="prow-n">${pad2(i+1)}</span><div class="prow-t"><h3>${s.title}</h3><small>${s.tag}</small></div><p>${s.short}</p><ul>${s.features.slice(0,full?4:3).map(f=>`<li>${f[0]}</li>`).join('')}</ul><span class="prow-go" aria-hidden="true">${ic('arrow')}</span></a>`).join('')}</div>`;
 const faqBlock=(items,title,lead,open=0)=>`<div class="faq2"><div class="faq2-l">${secHead('','Questions',title,lead)}<div class="ask"><span class="kicker inv">Still have a question?</span><b class="mono">${SITE.email}</b><a class="btn btn-white btn-sm" href="#contact-us">Write to us ${ic('arrow')}</a></div></div>
   <div class="faq2-r">${items.map(([q,a,links],i)=>`<div class="acc"><button aria-expanded="${i===open}" aria-controls="facc${i}" id="faccb${i}"><span class="qn">${pad2(i+1)}</span><span class="qt">${q}</span><span class="pm" aria-hidden="true"></span></button><div class="panel" id="facc${i}" role="region" aria-labelledby="faccb${i}" ${i===open?'':'hidden'}><p>${a}</p>${links?`<div class="links">${links.map(s=>`<a class="lnk" href="#${s}">${SVC[s].title} ${ic('arrow')}</a>`).join('')}</div>`:''}</div></div>`).join('')}</div></div>`;
@@ -933,7 +978,7 @@ P.home=()=>{FIGN=0;return `
     <img class="cutout" src="${HERO_SRC}" width="1110" height="1038" fetchpriority="high" alt="Two Beyondmatrix advisers reviewing a plan on a tablet">
     <span class="bubble b1" data-depth="-24">${ic('doc')}</span><span class="bubble b2" data-depth="-18"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="13" fill="none" stroke="#E3E8FF" stroke-width="6"/><circle cx="18" cy="18" r="13" fill="none" stroke="#2D4BD8" stroke-width="6" stroke-dasharray="58 82" transform="rotate(-90 18 18)"/></svg></span><span class="bubble b3" data-depth="-28">${ic('gauge')}</span>
     <div class="glass gl1" data-depth="-16"><span class="g-ico">${ic('trend')}</span><div><small>Capital raised for clients</small><b>₹500 Cr+</b></div><svg class="spark" viewBox="0 0 80 28" aria-hidden="true"><path d="M2 24 L14 20 L26 22 L38 14 L50 16 L62 8 L78 4" fill="none" stroke="#7CE3A6" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-    <div class="glass gl2" data-depth="-22"><span class="g-ico">${ic('shield')}</span><div><small>Practice areas</small><b>6 integrated</b></div></div>
+    <div class="glass gl2" data-depth="-22"><span class="g-ico">${ic('shield')}</span><div><small>Practice areas</small><b>7 integrated</b></div></div>
   </div>
 </div></div></section>
 ${ribbon()}
@@ -943,7 +988,7 @@ ${kpiBand()}
   <div class="lc-card">${figure(lifecycleFig(),'Where our practices engage across a company\'s capital lifecycle. Hover a stage.')}</div>
 </div></section>
 ${bento()}
-<section><div class="wrap">${secHead('01','Practices','Six practices. One accountable team.','Each practice is led by specialists and connected to the others, so a fundraise, a loan and a listing can be planned as one programme.')}${practiceTable(false)}</div></section>
+<section><div class="wrap">${secHead('01','Practices','Seven practices. One accountable team.','Each practice is led by specialists and connected to the others, so a fundraise, a loan and a listing can be planned as one programme.')}${practiceTable(false)}</div></section>
 <section class="band band-blue"><div class="wrap">${secHead('02','Who we advise','Advice matched to the stage of the business.','')}
   <div class="aud4">${AUD.map(([i,t,d,s],n)=>`<a class="aud-c spot" href="#${s}"><span class="aud-n">${pad2(n+1)}</span><h3>${t}</h3><p>${d}</p><span class="lnk">Start with ${SVC[s].title} ${ic('arrow')}</span></a>`).join('')}</div></div></section>
 ${studioHTML()}
@@ -961,7 +1006,7 @@ ${kpiBand()}
   <div>${secHead('01','Overview','Bridging growing companies with institutional capital.','')}
     <div class="prose"><p>Beyondmatrix Capital Private Limited is a corporate finance and advisory firm that helps businesses raise growth capital, improve financial performance and expand sustainably. We work with entrepreneurs and enterprises at every stage, from early-stage businesses to mid-market companies preparing for an IPO.</p><p>Our team brings together capital markets, credit, valuation and CFO experience, so advice in one area is always informed by the others.</p></div>
     <blockquote class="pq sm">“We partner with ambitious businesses to raise capital, optimise performance, and unlock long-term enterprise value.”</blockquote></div>
-  <aside class="factsheet"><span class="kicker">Fact sheet</span><table>${[['Legal name',SITE.name],['Founder','CA Vijay Jaju, Chartered Accountant (ex-EY)'],['Headquarters','Raylon Arcade, J.B. Nagar, Andheri East, Mumbai 400059'],['Practices','IPO · Fund Raising · Debt · Virtual CFO · M&A · Corporate Finance'],['Experience','12+ years'],['Capital raised','₹500 Cr+'],['Active client profiles','100+'],['Contact',SITE.email]].map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table></aside>
+  <aside class="factsheet"><span class="kicker">Fact sheet</span><table>${[['Legal name',SITE.name],['Founder','CA Vijay Jaju, Chartered Accountant (ex-EY)'],['Headquarters','Raylon Arcade, J.B. Nagar, Andheri East, Mumbai 400059'],['Directors','Rahul Jaju · CA Vinay Dixit'],['Practices','IPO · Fund Raising · Debt · Virtual CFO · M&A · Corporate Finance · RERA'],['Experience','12+ years'],['Capital raised','₹500 Cr+'],['Active client profiles','100+'],['Contact',SITE.email]].map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table></aside>
 </div></section>
 <section class="band band-deep"><div class="wrap">${secHead('02','Purpose','Mission and vision.','')}
   <div class="mv2"><div><span class="kicker">Mission</span><h3>To empower businesses with tailored financial solutions, right-fit capital and strategic advisory.</h3><p>We match each company with the funding route, partner and structure that fits its stage, not the one that is easiest to sell.</p></div>
@@ -980,7 +1025,7 @@ ${ctaBand('Let\'s talk about your growth plans.')}`};
 const MATRIX=()=>`<div class="mx-wrap"><table class="mx" id="mx"><thead><tr><th>Practice</th>${STAGES.map((s,i)=>`<th data-c="${i}">${s}</th>`).join('')}</tr></thead><tbody>${SPANS.slice().sort((a,b)=>SERVICES.findIndex(s=>s.slug===a[0])-SERVICES.findIndex(s=>s.slug===b[0])).map(([slug,a,b])=>`<tr><th><a href="#${slug}">${SVC[slug].title}</a></th>${STAGES.map((st,i)=>`<td data-c="${i}">${i>=a&&i<=b?`<span class="dot" title="${SVC[slug].title}: relevant at ${st}"></span>`:'<span class="dash"></span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 function bindMatrix(){const t=document.getElementById('mx');if(!t)return;t.querySelectorAll('td,th[data-c]').forEach(c=>{c.onmouseenter=()=>{const i=c.dataset.c;t.querySelectorAll('[data-c]').forEach(e=>e.classList.toggle('mxh',e.dataset.c===i));c.parentElement.classList.add('hr')};c.onmouseleave=()=>{t.querySelectorAll('.mxh').forEach(e=>e.classList.remove('mxh'));c.parentElement.classList.remove('hr')}})}
 
-P.services=()=>{FIGN=0;return `${pageHead('<span>Practices</span>','Practices','Comprehensive corporate finance and advisory solutions.','Six integrated practices covering capital raising, listing, lending, transactions and finance leadership.')}
+P.services=()=>{FIGN=0;return `${pageHead('<span>Practices</span>','Practices','Comprehensive corporate finance and advisory solutions.','Seven integrated practices covering capital raising, listing, lending, transactions, finance leadership and RERA compliance.')}
 ${ribbon()}
 ${kpiBand()}
 <section><div class="wrap">${secHead('01','All practices','What we offer.','Select a practice to see its scope, interactive analysis and the outcomes we work toward.')}${practiceTable(true)}</div></section>
@@ -1025,7 +1070,7 @@ P['contact-us']=()=>{FIGN=0;return `${pageHead('<span>Contact</span>','Contact',
   </div>
   <aside id="consult">${formHTML('contact',CONTACT_FIELDS,'Send us a message','We usually reply within one business day.')}</aside>
 </div></section>
-<section class="band band-blue"><div class="wrap">${secHead('','How we can help','Six practices, one senior team.','Not sure which to choose? Pick the closest match, or simply describe your situation in the form above.')}<div class="aud4 g3">${SERVICES.map(x=>`<a class="aud-c spot" href="#${x.slug}"><span class="aud-n">${pad2(SERVICES.indexOf(x)+1)}</span><h3>${x.title}</h3><p>${x.short}</p><span class="lnk">View practice ${ic('arrow')}</span></a>`).join('')}</div></div></section>`};
+<section class="band band-blue"><div class="wrap">${secHead('','How we can help','Seven practices, one senior team.','Not sure which to choose? Pick the closest match, or simply describe your situation in the form above.')}<div class="aud4 g3">${SERVICES.map(x=>`<a class="aud-c spot" href="#${x.slug}"><span class="aud-n">${pad2(SERVICES.indexOf(x)+1)}</span><h3>${x.title}</h3><p>${x.short}</p><span class="lnk">View practice ${ic('arrow')}</span></a>`).join('')}</div></div></section>`};
 
 function legal(title,crumb,sections){FIGN=0;
   return `${pageHead(`<span>${crumb}</span>`,'Legal',title,`Effective and last updated: ${SITE.policyDate}`)}
@@ -1034,14 +1079,15 @@ function legal(title,crumb,sections){FIGN=0;
 P.notfound=()=>`<section class="nf"><div class="wrap"><span class="mono nf-code">404</span><h1>This page is not on our books.</h1><p class="lead">The link may be outdated or mistyped.</p><div class="actions"><a class="btn btn-ink" href="#home">Go to home</a><a class="btn btn-line" href="#services">View practices</a></div></div></section>`;
 /* ===== Additions drawn from the firm's reference design: capital stack, leadership, sectors, who-it-is-for ===== */
 const LINKEDIN='https://www.linkedin.com/company/beyondmatrix-capital-private-limited/';
-const TEAM=[['VJ','CA Vijay Jaju','Founder · Chartered Accountant','Leads corporate finance, IPO and fundraising mandates.'],['RJ','Rahul Jaju','Director','Leads client relationships and transaction execution.'],['+','Advisory team','CAs · Analysts · Bankers','Financial modelling, diligence, documentation and MIS.']];
+const TEAM=[['VJ','CA Vijay Jaju','Founder · Chartered Accountant','Leads corporate finance, IPO and fundraising mandates.'],['RJ','Rahul Jaju','Director','Leads client relationships and transaction execution.'],['VD','CA Vinay Dixit','Director · Chartered Accountant','15+ years in auditing, accounting, taxation and RERA compliance. Leads the RERA consulting practice and represents clients before MahaRERA.','images/team-vinay-dixit.webp',['B.Com, M.Com','FCA','CPA (Australia)']],['+','Advisory team','CAs · Analysts · Bankers','Financial modelling, diligence, documentation and MIS.']];
 const SECTORS=['Manufacturing','Infrastructure & EPC','Real estate','Healthcare & pharma','FMCG & consumer','Textiles','Chemicals','Logistics','Technology & SaaS','Renewable energy','Hospitality','Trading & distribution'];
 const WHO_FOR={'ipo-advisory':['Profitable companies planning to list in 1 to 3 years','Promoters wanting liquidity and a stronger brand','Businesses needing large, long-term growth capital'],
  'fund-raising':['Growth-stage companies raising ₹5 to 200 crore','Promoters seeking a strategic or financial partner','Companies planning a pre-IPO round'],
  'debt-advisory':['Companies expanding capacity or entering new markets','Businesses paying above-market interest rates','Promoters needing finance against receivables or assets'],
  'virtual-cfo-services':['Companies with ₹10 to 250 crore turnover','Founders spending too much time on finance','Businesses preparing for a raise or listing'],
  'mergers-acquisitions':['Promoters planning an exit or partial sale','Companies growing through acquisition','Family groups restructuring holdings'],
- 'corporate-finance-advisory':['Boards planning the next three to five years','Companies weighing equity against debt','Promoters planning succession or reorganisation']};
+ 'corporate-finance-advisory':['Boards planning the next three to five years','Companies weighing equity against debt','Promoters planning succession or reorganisation'],
+ 'rera-consulting':['Builders and developers launching a new project','Promoters needing an extension, correction or change of completion date','Projects with pending QPR, Form 3 or Form 5 filings','Real estate agents registering or renewing']};
 FAQ_HOME.push(['What size of company do you work with?','Mostly growing private companies, from early-growth businesses raising their first institutional round to mid-market enterprises preparing for a listing. If you are unsure, a first conversation will tell us both quickly.'],
  ['How long does an SME IPO take?','Usually 6 to 12 months from appointment to listing for a company whose financials and governance are already in order. Restating accounts, converting to a public limited company or fixing compliance gaps adds time, which is why we start with a readiness review.',['ipo-advisory']],
  ['Do you only work with companies in Mumbai?','No. We are based in Andheri East, Mumbai, and work with companies across India, meeting in person where it helps and online otherwise.']);
@@ -1066,7 +1112,7 @@ const stackSection=()=>`<section class="stack-sec"><div class="wrap stack-g">
     <a class="btn btn-ink" href="#contact-us">Plan your capital stack ${ic('arrow')}</a></div>
   ${capitalStack()}
 </div></section>`;
-const FOUNDER={init:'VJ',name:'CA Vijay Jaju',role:'Chartered Accountant · Ex-EY',
+const FOUNDER={init:'VJ',img:'images/team-vijay-jaju.webp',name:'CA Vijay Jaju',role:'Chartered Accountant · Ex-EY',
   creds:['Chartered Accountant','Professional experience at EY','Advisor to companies across multiple industries'],
   expertise:['Virtual CFO Services','Fund Raising','IPO Advisory','Valuations','Strategic Finance','Statutory Audit'],
   bio:['A Chartered Accountant and finance consultant with extensive experience in Virtual CFO services, fund raising, IPO advisory, valuations, strategic finance and statutory audit.',
@@ -1076,7 +1122,7 @@ const FOUNDER={init:'VJ',name:'CA Vijay Jaju',role:'Chartered Accountant · Ex-E
 const leadership=()=>`<section class="lead-sec"><div class="wrap">${secHead('','Leadership','The people on your mandate.','Senior professionals lead every engagement personally, from the first meeting to closing.')}
   <article class="founder spot" aria-labelledby="fdr-name">
     <div class="fd-side">
-      <span class="fd-mono" aria-hidden="true">${FOUNDER.init}</span>
+      <img class="fd-photo" src="${FOUNDER.img}" alt="${FOUNDER.name}" width="400" height="400" loading="lazy">
       <span class="kicker inv">Founder</span>
       <h3 id="fdr-name">${FOUNDER.name}</h3>
       <span class="fd-role">${FOUNDER.role}</span>
@@ -1091,7 +1137,7 @@ const leadership=()=>`<section class="lead-sec"><div class="wrap">${secHead('','
       </div>
     </div>
   </article>
-  <div class="team team2">${TEAM.slice(1).map(([i,n,r,d])=>`<div class="person spot"><span class="avatar">${i}</span><div><h3>${n}</h3><span class="role">${r}</span><p>${d}</p></div></div>`).join('')}</div></div></section>`;
+  <div class="team">${TEAM.slice(1).map(([i,n,r,d,img,q])=>`<div class="person spot"><span class="avatar${img?' ph':''}">${img?`<img src="${img}" alt="${n}" width="320" height="320" loading="lazy">`:i}</span><div><h3>${n}</h3><span class="role">${r}</span>${q?`<span class="quals">${q.join(' · ')}</span>`:''}<p>${d}</p></div></div>`).join('')}</div></div></section>`;
 const sectorsSec=()=>`<section class="band band-blue"><div class="wrap sec-split">${secHead('','Sectors','Industries we work with.','Our advice is shaped by how each sector earns and spends: its working-capital cycle, its asset base and what investors look for.')}
   <div class="chips-lg">${SECTORS.map((t,i)=>`<span style="--i:${i}">${t}</span>`).join('')}</div></div></section>`;
 
@@ -1163,7 +1209,7 @@ CONTACT_FIELDS.length=0;
 CONTACT_FIELDS.push({n:'firstName',l:'First name',t:'text',req:1,half:1,ac:'given-name',ph:'Enter your first name'},{n:'lastName',l:'Last name',t:'text',req:1,half:1,ac:'family-name',ph:'Enter your last name'},
  {n:'email',l:'Email',t:'email',req:1,half:1,ac:'email',ph:'name@company.in'},{n:'phone',l:'Phone number',t:'tel',half:1,ac:'tel',ph:'+91 98XXX XXXXX'},
  {n:'company',l:'Company name',t:'text',ac:'organization',ph:'Enter your company name'},
- {n:'subject',l:'What would you like to discuss?',t:'select',req:1,o:['General inquiry','IPO Advisory','Fund Raising','Debt Advisory','Virtual CFO Services','Mergers & Acquisitions','Corporate Finance Advisory','Media / partnerships']},
+ {n:'subject',l:'What would you like to discuss?',t:'select',req:1,o:['General inquiry','IPO Advisory','Fund Raising','Debt Advisory','Virtual CFO Services','Mergers & Acquisitions','Corporate Finance Advisory','RERA Consulting','Media / partnerships']},
  {n:'message',l:'Add comments',t:'textarea',req:1,max:1500,ph:'Briefly describe your requirement, e.g. raising ₹25 crore growth capital for a new plant.'});
 function gtCard(){
   let f=formHTML('contact',CONTACT_FIELDS,'Get in touch','We will get back to you within one business day.');
@@ -1212,11 +1258,26 @@ ${gtCard()}
     </div>
   </div>
 </div></section>
-<section class="band band-blue"><div class="wrap">${secHead('','How we can help','Six practices, one senior team.','Not sure which to choose? Pick the closest match, or simply describe your situation in the form above.')}<div class="aud4 g3">${SERVICES.map(x=>`<a class="aud-c spot" href="#${x.slug}"><span class="aud-n">${pad2(SERVICES.indexOf(x)+1)}</span><h3>${x.title}</h3><p>${x.short}</p><span class="lnk">View practice ${ic('arrow')}</span></a>`).join('')}</div></div></section>
+<section class="band band-blue"><div class="wrap">${secHead('','How we can help','Seven practices, one senior team.','Not sure which to choose? Pick the closest match, or simply describe your situation in the form above.')}<div class="aud4 g3">${SERVICES.map(x=>`<a class="aud-c spot" href="#${x.slug}"><span class="aud-n">${pad2(SERVICES.indexOf(x)+1)}</span><h3>${x.title}</h3><p>${x.short}</p><span class="lnk">View practice ${ic('arrow')}</span></a>`).join('')}</div></div></section>
 <section class="tl-sec"><div class="wrap">${secHead('','What happens next','From inquiry to proposal in three steps.','')}
   <ol class="tl3">${[['Inquiry received','You get a reference number on screen straight away.','Day 0'],['Adviser call','A senior adviser calls to understand your goals, in confidence.','Within 1 business day'],['Scoped proposal','If there is a fit, you receive scope, timeline and fees in writing.','Within a week']].map(([t,d,w],i)=>`<li><span class="tl-n">${pad2(i+1)}</span><span class="tl-w mono">${w}</span><b>${t}</b><p>${d}</p></li>`).join('')}</ol>
 </div></section>`};
 const __bc=bindContact;bindContact=function(){__bc();document.querySelectorAll('.topic').forEach(b=>{const o=b.onclick;b.onclick=()=>{o&&o();setTimeout(()=>document.getElementById('f-contact-firstName')?.focus({preventScroll:true}),460)}})};
+/* ===== RERA practice: practice lead and case notes ===== */
+const RERA_CASES=[['Registration stuck for six months','A builder\'s application had not gone through in six months with a previous adviser, so the project could not be marketed or sold.',['Identified at the authority where the application was failing','Rebuilt the document set and re-filed','Answered every scrutiny query'],'Registration certificate received within one month'],
+ ['Five years of compliance cleared','Quarterly and annual filings were five years in arrears. The project bank account was frozen, the Joint Registrar had been directed not to register sale deeds, and the portal showed the project in abeyance.',['Filed every pending quarterly and annual form','Applied for and obtained the withdrawal order','Got the project bank accounts unfrozen'],'Sale deed registration resumed and the builder could sell again']];
+(()=>{
+  const sp=servicePage;servicePage=s=>{let h=sp(s);if(s.slug!=='rera-consulting')return h;
+    const v=TEAM.find(t=>t[1]==='CA Vinay Dixit');
+    const blk=`<div id="sv-ld" class="blk"><span class="kicker">Practice lead</span><h2>Led by a practising Chartered Accountant</h2>
+  <div class="plead"><img src="${v[4]}" alt="${v[1]}" width="320" height="320" loading="lazy"><div><h3>${v[1]}</h3><span class="role">${v[2]}</span><span class="quals">${v[5].join(' · ')}</span><p>${v[3]}</p></div></div>
+  <span class="xp-h">Case notes from the practice</span><div class="cases">${RERA_CASES.map(([t,p,did,out],i)=>`<div class="case"><span class="mono">${pad2(i+1)}</span><h3>${t}</h3><p>${p}</p><ul>${did.map(d=>`<li>${ic('check')}<span>${d}</span></li>`).join('')}</ul><b>${ic('checkc')}${out}</b></div>`).join('')}</div>
+  <p class="disclaim">Client names withheld. Outcomes depend on each project's facts and the authority's review.</p></div>
+    `;
+    h=h.replace('<div id="sv-kb"',blk+'<div id="sv-kb"').replace('<button data-jump="sv-kb"','<button data-jump="sv-ld">Lead</button><button data-jump="sv-kb"');
+    h=h.replace('Your last two or three years of financial statements, a short business overview and your objectives.','Title documents, the commencement certificate and sanctioned plans for a new project; for a registered project, the MahaRERA registration number and the forms filed so far.');
+    return h.replace('<em>Illustrative</em>','<em>MahaRERA</em>')};
+})();
 /* ===== Router and behaviour ===== */
 const app=document.getElementById('app');
 const ROUTES=['home','about-us','services','contact-us','privacy-policy','terms-and-conditions','toolkit','admin',...SERVICES.map(s=>s.slug)];

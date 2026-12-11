@@ -14,6 +14,7 @@ const SERVICES = {
   'virtual-cfo-services': 'Virtual CFO Services',
   'mergers-acquisitions': 'Mergers & Acquisitions',
   'corporate-finance-advisory': 'Corporate Finance Advisory',
+  'rera-consulting': 'RERA Consulting',
   'contact': 'General contact',
 };
 const ALLOWED_FIELDS = {
