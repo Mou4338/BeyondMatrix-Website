@@ -37,29 +37,39 @@ const PROCESS=[
 const PRINCIPLES=[['Trusted financial shield','Oversight, regulatory compliance and transaction integrity built into every engagement.'],['Extensive investor reach','Working relationships with institutional investors, banks, NBFCs and lenders.'],['Maximise and retain value','Cash-flow discipline, budgeting and a capital structure that protects owner value.'],['Partner with experts','Investment bankers who stay with you from first equity raise through IPO execution.']];
 
 /* ---------- Leadership (About) ----------
-   LEADERS: the two full profile cards, shown side by side with equal space.
-   TEAM:    smaller cards below them: [initials, name, role, description]. */
+   LEADERS: one equal card each on the About page; clicking a card opens the
+   full profile. Card shows: photo (or initials), badge, name, role, quals,
+   short and the first 3 expertise tags. Profile adds bio, creds, all
+   expertise and "helps". Leave img out to show initials instead.
+   ADVISORY: the slim strip under the cards. */
 const LEADERS=[
-  {id:'vijay',init:'VJ',img:'images/team-vijay-jaju.webp',name:'CA Vijay Jaju',kicker:'Founder',
-   role:'Chartered Accountant · Ex-EY',
+  {id:'vijay',init:'VJ',badge:'Founder',img:'images/card-vijay-jaju.webp',
+   name:'CA Vijay Jaju',title:'Founder · Chartered Accountant',quals:['Chartered Accountant','Ex-EY'],
+   short:'Leads corporate finance, IPO and fundraising mandates, with a grounding in audit and reporting from EY.',
    creds:['Chartered Accountant','Professional experience at EY','Advisor to companies across multiple industries'],
    bio:['A Chartered Accountant and finance consultant with extensive experience in Virtual CFO services, fund raising, IPO advisory, valuations, strategic finance and statutory audit.',
         'His professional experience at EY gives him strong grounding in financial reporting, audit, compliance and business advisory.',
         'Having advised companies across multiple industries, he works closely with promoters and management teams to drive growth, optimise financial performance and create long-term value for stakeholders.'],
    expertise:['Virtual CFO Services','Fund Raising','IPO Advisory','Valuations','Strategic Finance','Statutory Audit'],
    helps:['Raise capital through equity and debt','Improve profitability and financial performance','Strengthen financial controls and reporting','Navigate regulatory and compliance requirements']},
-  {id:'vinay',init:'VD',img:'images/team-vinay-dixit.webp',name:'CA Vinay Dixit',kicker:'Director · RERA practice lead',
-   role:'Chartered Accountant · FCA · CPA (Australia)',
-   title:'Director · Chartered Accountant', quals:['B.Com, M.Com','FCA','CPA (Australia)'],
+  {id:'vinay',init:'VD',badge:'Director',img:'images/card-vinay-dixit.webp',avatar:'images/team-vinay-dixit.webp',
+   name:'CA Vinay Dixit',title:'Director · Chartered Accountant',quals:['B.Com, M.Com','FCA','CPA (Australia)'],
    short:'15+ years in auditing, accounting, taxation and RERA compliance. Leads the RERA consulting practice and represents clients before MahaRERA.',
    creds:['B.Com, M.Com, FCA, CPA (Australia)','15+ years in auditing, accounting, taxation and RERA','Regularly represents clients before MahaRERA'],
    bio:['A Chartered Accountant with more than 15 years of experience in auditing, accounting, taxation and RERA compliance.',
         'He leads our RERA consulting practice: project registration, extensions and corrections, quarterly progress reports, and the Form 3 and Form 5 certificates a Chartered Accountant must sign.',
         'He regularly represents promoters before MahaRERA and has brought projects with years of pending filings back into compliance, getting frozen project accounts released and sale deed registration restarted.'],
    expertise:['RERA Compliance','Project Registration','Form 3 & Form 5','Auditing','Accounting','Taxation'],
-   helps:['Register real estate projects on MahaRERA','Keep quarterly and annual RERA filings on time','Clear pending compliance and unfreeze project accounts','Stay on top of audit, accounting and tax obligations']}
+   helps:['Register real estate projects on MahaRERA','Keep quarterly and annual RERA filings on time','Clear pending compliance and unfreeze project accounts','Stay on top of audit, accounting and tax obligations']},
+  {id:'rahul',init:'RJ',badge:'Director',
+   name:'Rahul Jaju',title:'Director',quals:[],
+   short:'Leads client relationships and transaction execution.',
+   creds:['Director, Beyondmatrix Capital'],
+   bio:['Rahul leads client relationships and transaction execution at Beyondmatrix Capital.'],
+   expertise:['Client Relationships','Transaction Execution'],
+   helps:[]}
 ];
-const TEAM=[['RJ','Rahul Jaju','Director','Leads client relationships and transaction execution.'],['+','Advisory team','CAs · Analysts · Bankers','Financial modelling, diligence, documentation and MIS.']];
+const ADVISORY={title:'Advisory team',role:'CAs · Analysts · Bankers',text:'Financial modelling, diligence, documentation and MIS, working alongside the directors on every mandate.'};
 
 /* ---------- Sectors (About) ---------- */
 const SECTORS=['Manufacturing','Infrastructure & EPC','Real estate','Healthcare & pharma','FMCG & consumer','Textiles','Chemicals','Logistics','Technology & SaaS','Renewable energy','Hospitality','Trading & distribution'];

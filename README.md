@@ -150,7 +150,7 @@ This replaces the current website on that domain.
 | Services, features, form fields | `public/js/data/services.js` | the service's `slug:` |
 | Home FAQ, fees answer | `public/js/data/content.js` | `const FAQ_HOME=` / `const FEES_A=` |
 | Engagement stages | `public/js/data/content.js` | `const PROCESS=` |
-| Founder profile, team cards | `public/js/data/content.js` | `const FOUNDER=` / `const TEAM=` |
+| Leadership cards and full profiles | `public/js/data/content.js` | `const LEADERS=` / `const ADVISORY=` |
 | Contact form fields and topics | `public/js/data/content.js` | `const CONTACT_FIELDS=` / `const TOPICS=` |
 | A page's layout and sections | `public/js/pages/<page>.js` | e.g. `pages/home.js` |
 | A service page's calculator / tool | `public/js/pages/service-tools.js` | the service's slug |

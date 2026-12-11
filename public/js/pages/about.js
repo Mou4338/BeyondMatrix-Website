@@ -30,23 +30,58 @@ ${leadership()}
 ${processHTML()}
 ${ctaBand('Let\'s talk about your growth plans.')}`};
 
-/* ---------- Leadership: founder card and team cards ---------- */
-const leaderCard=(L)=>`<article class="ldr spot" aria-labelledby="ldr-${L.id}">
-    <div class="ldr-head">
-      <img class="ldr-photo" src="${L.img}" alt="${L.name}" width="400" height="400" loading="lazy">
-      <div class="ldr-id"><span class="kicker inv">${L.kicker}</span><h3 id="ldr-${L.id}">${L.name}</h3><span class="ldr-role">${L.role}</span></div>
-      <ul class="ldr-creds">${L.creds.map(c=>`<li>${ic('check')}<span>${c}</span></li>`).join('')}</ul>
-    </div>
-    <div class="ldr-body">
-      <p class="ldr-lead">${L.bio[0]}</p>
-      ${L.bio.slice(1).map(t=>`<p>${t}</p>`).join('')}
-      <div class="ldr-blk"><span class="kicker">Areas of expertise</span><div class="fd-tags">${L.expertise.map(t=>`<span>${t}</span>`).join('')}</div></div>
-      <div class="ldr-blk"><span class="kicker">How he helps businesses</span><ul class="fd-helps">${L.helps.map((t,i)=>`<li><span class="mono">${pad2(i+1)}</span>${t}</li>`).join('')}</ul></div>
+/* ---------- Leadership: equal profile cards + full-profile panel ----------
+   Each leader gets the same card. Clicking a card (or "View full profile")
+   opens a panel with the complete profile; arrows move between leaders. */
+const ldrPhoto=(L,cls)=>L.img?`<img class="${cls}" src="${L.img}" alt="${L.name}" width="800" height="600" loading="lazy">`:`<span class="${cls} ldr-mono" aria-hidden="true">${L.init}</span>`;
+const leaderCard=(L,i)=>`<article class="lcard spot">
+    <button class="lcard-hit" data-leader="${i}" aria-haspopup="dialog" aria-label="View full profile of ${L.name}"></button>
+    <div class="lcard-ph">${ldrPhoto(L,'lcard-img')}<span class="lcard-badge">${L.badge}</span></div>
+    <div class="lcard-b">
+      <h3>${L.name}</h3>
+      <span class="lcard-role">${L.title}</span>
+      ${L.quals.length?`<span class="lcard-q">${L.quals.join(' · ')}</span>`:''}
+      <p>${L.short}</p>
+      <div class="lcard-tags">${L.expertise.slice(0,3).map(t=>`<span>${t}</span>`).join('')}</div>
+      <span class="lcard-go">View full profile ${ic('arrow')}</span>
     </div>
   </article>`;
-const leadership=()=>`<section class="lead-sec"><div class="wrap">${secHead('','Leadership','The people on your mandate.','Senior Chartered Accountants lead every engagement personally, from the first meeting to closing.')}
-  <div class="leaders">${LEADERS.map(leaderCard).join('')}</div>
-  <div class="team team2">${TEAM.map(([i,n,r,d])=>`<div class="person spot"><span class="avatar">${i}</span><div><h3>${n}</h3><span class="role">${r}</span><p>${d}</p></div></div>`).join('')}</div></div></section>`;
+const leaderProfile=(i)=>{const L=LEADERS[i],n=LEADERS.length;
+  return `<div class="lp-side">
+      ${ldrPhoto(L,'lp-img')}
+      <span class="kicker inv">${L.badge}</span>
+      <h2 id="lp-name">${L.name}</h2>
+      <span class="lp-role">${L.title}</span>
+      <ul class="lp-creds">${L.creds.map(c=>`<li>${ic('check')}<span>${c}</span></li>`).join('')}</ul>
+    </div>
+    <div class="lp-main">
+      <p class="lp-lead">${L.bio[0]}</p>
+      ${L.bio.slice(1).map(t=>`<p>${t}</p>`).join('')}
+      <div class="lp-blk"><span class="kicker">Areas of expertise</span><div class="fd-tags">${L.expertise.map(t=>`<span>${t}</span>`).join('')}</div></div>
+      ${L.helps.length?`<div class="lp-blk"><span class="kicker">How he helps businesses</span><ul class="fd-helps">${L.helps.map((t,k)=>`<li><span class="mono">${pad2(k+1)}</span>${t}</li>`).join('')}</ul></div>`:''}
+      <div class="lp-nav"><button class="btn btn-ghost btn-sm" data-lp="${(i-1+n)%n}">${ic('arrow','flip')} ${LEADERS[(i-1+n)%n].name}</button><button class="btn btn-ghost btn-sm" data-lp="${(i+1)%n}">${LEADERS[(i+1)%n].name} ${ic('arrow')}</button></div>
+    </div>`};
+const leadership=()=>`<section class="lead-sec"><div class="wrap">${secHead('','Leadership','The people on your mandate.','Chartered Accountants and directors who lead every engagement personally. Select a profile to read more.')}
+  <div class="lcards">${LEADERS.map(leaderCard).join('')}</div>
+  <div class="ladv"><span class="ladv-ico">${ic('users')}</span><div><b>${ADVISORY.title}</b><span class="lcard-role">${ADVISORY.role}</span></div><p>${ADVISORY.text}</p></div>
+</div></section>
+<div class="lp" id="lp" hidden><div class="lp-bg" data-lp-close></div>
+  <div class="lp-panel" role="dialog" aria-modal="true" aria-labelledby="lp-name"><button class="icon-btn lp-x" data-lp-close aria-label="Close profile">${ic('x')}</button><div class="lp-body" id="lpBody"></div></div></div>`;
+function bindLeaders(){
+  const box=document.getElementById('lp');if(!box)return;
+  const body=document.getElementById('lpBody'),x=box.querySelector('.lp-x');let opener=null;
+  const show=(i,focusNav)=>{body.innerHTML=leaderProfile(i);body.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>show(+b.dataset.lp,true));
+    box.querySelector('.lp-panel').scrollTop=0;(focusNav?body.querySelector('[data-lp]'):x).focus({preventScroll:true})};
+  const keys=e=>{if(e.key==='Escape')return close();
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const b=body.querySelectorAll('[data-lp]')[e.key==='ArrowRight'?1:0];if(b)show(+b.dataset.lp,true);return}
+    if(e.key==='Tab'){const f=[...box.querySelectorAll('button')];const a=f[0],z=f[f.length-1];
+      if(!box.contains(document.activeElement)){e.preventDefault();a.focus()}
+      else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}};
+  const close=()=>{document.removeEventListener('keydown',keys);box.classList.remove('on');document.body.classList.remove('lock');setTimeout(()=>{box.hidden=true},200);opener?.focus({preventScroll:true})};
+  document.querySelectorAll('[data-leader]').forEach(b=>b.onclick=()=>{opener=b;box.hidden=false;show(+b.dataset.leader);document.body.classList.add('lock');
+    document.addEventListener('keydown',keys);requestAnimationFrame(()=>box.classList.add('on'))});
+  box.querySelectorAll('[data-lp-close]').forEach(b=>b.onclick=close);
+}
 
 /* ---------- Sectors ---------- */
 const sectorsSec=()=>`<section class="band band-blue"><div class="wrap sec-split">${secHead('','Sectors','Industries we work with.','Our advice is shaped by how each sector earns and spends: its working-capital cycle, its asset base and what investors look for.')}

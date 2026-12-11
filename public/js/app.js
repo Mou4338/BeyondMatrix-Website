@@ -71,6 +71,7 @@ function bind(r){
   bindLifecycle();bindMatrix();
   if(BIND[r])BIND[r]();
   if(r==='contact-us')bindContact();
+  if(r==='about-us')bindLeaders();
   bindSubnav();bindTrend();
   const art=document.querySelector('.hero2-art');
   if(art&&!reduce&&matchMedia('(hover:hover)').matches){const panel=document.querySelector('.hero2-panel');
