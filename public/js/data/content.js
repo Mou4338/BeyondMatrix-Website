@@ -61,7 +61,7 @@ const LEADERS=[
         'He regularly represents promoters before MahaRERA and has brought projects with years of pending filings back into compliance, getting frozen project accounts released and sale deed registration restarted.'],
    expertise:['RERA Compliance','Project Registration','Form 3 & Form 5','Auditing','Accounting','Taxation'],
    helps:['Register real estate projects on MahaRERA','Keep quarterly and annual RERA filings on time','Clear pending compliance and unfreeze project accounts','Stay on top of audit, accounting and tax obligations']},
-  {id:'bhaumik',init:'BK',badge:'Director',
+  {id:'bhaumik',init:'BK',badge:'Director',img:'images/card-bhaumik-kaji.webp',
    name:'CA Bhaumik Kaji',title:'Director · Head of Investments & Insurance',quals:['Chartered Accountant'],
    short:'Chartered Accountant with 10+ years in corporate tax and finance. Leads investments and insurance, planning money around real goals.',
    creds:['Chartered Accountant','10+ years in corporate tax and finance','Previously at NTT, Swan Energy and BAM DLR Data Center Services'],
